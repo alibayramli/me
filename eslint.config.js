@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['.astro', 'dist']),
+  globalIgnores(['.astro', 'dist', 'targeted-resumes/']),
   ...eslintPluginAstro.configs.recommended,
   {
     files: ['*.config.{js,mjs,cjs}', 'scripts/**/*.{js,mjs,cjs}'],

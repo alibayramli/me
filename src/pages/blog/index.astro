@@ -46,15 +46,8 @@ const description =
     <div class="mx-auto max-w-6xl">
       {posts.length > 0 ? (
         <div class="grid gap-6 md:grid-cols-2">
-          {posts.map((post, index) => (
-            <div class={index === 0 ? 'md:col-span-2' : undefined}>
-              <PostCard
-                post={post}
-                placement="blog-index"
-                featured={index === 0}
-                showDraft={import.meta.env.DEV}
-              />
-            </div>
+          {posts.map((post) => (
+            <PostCard post={post} placement="blog-index" showDraft={import.meta.env.DEV} />
           ))}
         </div>
       ) : (

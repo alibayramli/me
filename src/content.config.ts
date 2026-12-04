@@ -18,6 +18,7 @@ const blog = defineCollection({
         tags: z.array(z.string().min(1)).default([]),
         cover: image().optional(),
         coverAlt: z.string().min(1).optional(),
+        walkthroughVideo: z.url().optional(),
       })
       .superRefine((post, context) => {
         if (post.cover && !post.coverAlt) {

@@ -111,7 +111,7 @@ const structuredData = {
         </div>
       </header>
 
-      {post.data.cover ? (
+      {post.data.cover && !post.data.walkthroughVideo ? (
         <figure class="mt-10 overflow-hidden rounded-3xl border border-border/70 bg-card">
           <Image
             src={post.data.cover}
@@ -127,6 +127,22 @@ const structuredData = {
         <Content />
         <ArticleReadTracker />
       </div>
+
+      {post.data.walkthroughVideo ? (
+        <figure class="mx-auto mt-8 max-w-xl">
+          <video
+            aria-label={`${post.data.title} walkthrough`}
+            class="block aspect-[4/3] w-full rounded-2xl border border-border/70 bg-black object-contain"
+            controls
+            playsinline
+            preload="metadata"
+            poster={post.data.cover?.src}
+          >
+            <source src={post.data.walkthroughVideo} type="video/mp4" />
+            <a href={post.data.walkthroughVideo}>Watch the walkthrough</a>
+          </video>
+        </figure>
+      ) : null}
 
       <footer class="mt-16 rounded-3xl border border-border/70 bg-card/75 p-7">
         <h2 class="text-xl font-bold">Continue the conversation</h2>
