@@ -1,6 +1,6 @@
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { BookOpen, ChevronDown, ExternalLink } from 'lucide-react'
 import { GitHubIcon } from '@/components/brand-icons'
-import { PROJECTS } from '@/lib/portfolio-data'
+import { PROJECTS, withBasePath } from '@/lib/portfolio-data'
 
 const Projects = () => (
   <section id="projects" className="scroll-mt-24 px-6 py-8 md:py-10">
@@ -52,6 +52,15 @@ const Projects = () => (
                     >
                       <GitHubIcon className="h-4 w-4" aria-hidden="true" />
                       Source code
+                    </a>
+                  )}
+                  {project.links.writeUp && (
+                    <a
+                      href={withBasePath(project.links.writeUp)}
+                      className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    >
+                      <BookOpen className="h-4 w-4" aria-hidden="true" />
+                      Read the write-up
                     </a>
                   )}
                 </div>

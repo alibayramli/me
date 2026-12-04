@@ -132,7 +132,8 @@
       "tech": ["React.js", "TypeScript", "Node.js", "Backstage.io", "SQLite", "REST APIs"],
       "links": {
         "live": "https://alibayramli.github.io/template-pulse-demo/",
-        "github": "https://github.com/alibayramli/template-pulse"
+        "github": "https://github.com/alibayramli/template-pulse",
+        "writeUp": "blog/introducing-template-pulse/"
       },
       "caseStudy": [
         "Built the React dashboard with filters for date, template, user and team.",

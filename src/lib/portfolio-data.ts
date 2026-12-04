@@ -38,6 +38,7 @@ type Experience = {
 type ProjectLink = {
   live?: string
   github?: string
+  writeUp?: string
 }
 
 type Project = {
