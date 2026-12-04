@@ -1,5 +1,4 @@
 ---
-import AnimatedBackground from '@/components/sections/AnimatedBackground'
 import Footer from '@/components/sections/Footer'
 import Navigation from '@/components/sections/Navigation'
 import BaseLayout from '@/layouts/BaseLayout.astro'
@@ -19,13 +18,9 @@ type Props = {
 
 <BaseLayout {...Astro.props}>
   <div class="relative isolate min-h-screen">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-    >
+    <a href="#main-content" class="site-skip-link">
       Skip to content
     </a>
-    <AnimatedBackground />
     <Navigation client:load page="blog" />
     <main id="main-content" class="relative">
       <slot />

@@ -11,9 +11,8 @@ type NavItem = {
 type SiteProfile = {
   name: string
   title: string
-  headline: string
   summary: string
-  availability: string
+  primaryTechnologies: string[]
   contactHeadline: string
   location: string
   email: string
