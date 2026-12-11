@@ -7,43 +7,13 @@ import { withBasePath } from '@/lib/portfolio-data'
 const posts = await getBlogPosts({ includeDrafts: false })
 const tags = getTagMap(posts)
 const title = 'Blog | Ali Bayramli'
-const description =
-  'Practical notes from Ali Bayramli on internal developer platforms, Backstage, developer experience, and platform-minded product engineering.'
+const description = 'Ali Bayramli writes about building software with Backstage.'
 ---
 
 <BlogLayout title={title} description={description}>
-  <section class="px-6 pb-10 pt-36 md:pb-12 md:pt-40">
+  <section class="px-6 pb-24 pt-36 md:pt-40">
     <div class="mx-auto max-w-6xl">
-      <div class="max-w-4xl">
-        <div class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-primary/80">
-          Blog
-        </div>
-        <h1 class="text-3xl font-bold leading-tight md:text-5xl">
-          Developer platforms, delivery systems, and the work between them.
-        </h1>
-        <p class="mt-6 text-base leading-7 text-muted-foreground md:text-xl md:leading-8">
-          Practical notes on Backstage, platform engineering, developer experience, and building
-          internal products that teams actually use.
-        </p>
-      </div>
-
-      {tags.size > 0 ? (
-        <nav class="mt-10 flex flex-wrap gap-2" aria-label="Browse posts by tag">
-          {[...tags].map(([slug, label]) => (
-            <a
-              href={withBasePath(`blog/tags/${slug}/`)}
-              class="rounded-lg border border-border/80 bg-card/70 px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      ) : null}
-    </div>
-  </section>
-
-  <section class="px-6 pb-24">
-    <div class="mx-auto max-w-6xl">
+      <h1 class="mb-8 text-3xl font-bold leading-tight md:text-5xl">Blog</h1>
       {posts.length > 0 ? (
         <div class="grid gap-6 md:grid-cols-2">
           {posts.map((post) => (
@@ -64,6 +34,23 @@ const description =
             Back to the portfolio
           </a>
         </div>
+      )}
+
+      {tags.size > 0 && (
+        <nav
+          class="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm"
+          aria-label="Browse posts by topic"
+        >
+          <span class="font-semibold">Topics</span>
+          {[...tags].map(([slug, label]) => (
+            <a
+              href={withBasePath(`blog/tags/${slug}/`)}
+              class="text-muted-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       )}
     </div>
   </section>

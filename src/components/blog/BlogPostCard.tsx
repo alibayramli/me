@@ -52,7 +52,7 @@ const BlogPostCard = ({
             Draft
           </span>
         )}
-        {!featured && post.tags.length > 0 && (
+        {placement === 'tag-index' && !featured && post.tags.length > 0 && (
           <div className="mb-5">
             <PostTopics tags={post.tags} />
           </div>

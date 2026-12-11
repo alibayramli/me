@@ -6,26 +6,19 @@ const Contact = () => (
       <h2 id="contact-title">Get in touch</h2>
       <p>{SITE_PROFILE.contactHeadline}</p>
     </div>
-    <div className="portfolio-contact-links">
+    <div>
       <a
-        className="portfolio-email"
-        href={`mailto:${SITE_PROFILE.email}`}
-        data-umami-event="email-click"
+        className="portfolio-contact-primary"
+        href={SITE_PROFILE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="profile-link-click"
+        data-umami-event-platform="linkedin"
         data-umami-event-placement="contact-primary"
       >
-        {SITE_PROFILE.email}
+        Connect on LinkedIn
       </a>
       <div className="portfolio-socials">
-        <a
-          href={SITE_PROFILE.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-umami-event="profile-link-click"
-          data-umami-event-platform="linkedin"
-          data-umami-event-placement="contact-secondary"
-        >
-          LinkedIn
-        </a>
         <a
           href={SITE_PROFILE.github}
           target="_blank"

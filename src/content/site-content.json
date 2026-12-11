@@ -2,12 +2,12 @@
   "profile": {
     "name": "Ali Bayramli",
     "title": "Senior Full-Stack Engineer",
-    "summary": "8+ years building trading interfaces, financial applications and internal tools. Currently at XM.com; previously at Morgan Stanley and ExxonMobil.",
+    "summary": "I build internal tools with LLMs and automation so developers spend less time checking data and setting up services by hand.",
     "resumeSummary": "Senior Full-Stack Engineer with 8+ years building and modernizing enterprise web applications, trading platforms and internal developer tooling. Experienced in leading technical initiatives, designing reusable architectures and improving developer productivity.",
     "focusAreas": ["Web applications", "Internal tools", "Automation"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js"],
     "availability": "Available for in-office and remote B2B roles",
-    "contactHeadline": "I'm available for in-office and remote B2B roles using Angular, React or Node.js.",
+    "contactHeadline": "I'm available for in-office and remote B2B roles.",
     "location": "Azerbaijan (UTC+4)",
     "phone": "+994773183356",
     "email": "bayramliialii@gmail.com",
@@ -28,7 +28,7 @@
   "navigation": [
     { "label": "Projects", "href": "#projects" },
     { "label": "Experience", "href": "#experience" },
-    { "label": "Writing", "href": "blog/" },
+    { "label": "Blog", "href": "blog/" },
     { "label": "Contact", "href": "#contact" }
   ],
   "skillCategories": [
@@ -127,7 +127,7 @@
   "projects": [
     {
       "title": "Template Pulse",
-      "description": "A Backstage plugin that shows which software templates teams use, how often runs succeed and how long they take.",
+      "description": "I built this Backstage plugin to see which templates teams still use, which ones keep failing, and how long they take to run.",
       "tech": ["React.js", "TypeScript", "Node.js", "Backstage.io", "SQLite", "REST APIs"],
       "links": {
         "live": "https://alibayramli.github.io/template-pulse-demo/",

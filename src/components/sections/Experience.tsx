@@ -1,3 +1,4 @@
+import PortfolioDisclosure from '@/components/PortfolioDisclosure'
 import { EXPERIENCE_GROUPS } from '@/lib/portfolio-data'
 
 const Experience = () => (
@@ -23,8 +24,7 @@ const Experience = () => (
                   <p className="portfolio-meta">{experience.location}</p>
                   <p className="portfolio-role-summary">{primaryBullet}</p>
 
-                  <details className="portfolio-disclosure">
-                    <summary>Role details</summary>
+                  <PortfolioDisclosure label="Role details">
                     {supportingBullets.length > 0 && (
                       <ul>
                         {supportingBullets.map((bullet) => (
@@ -33,7 +33,7 @@ const Experience = () => (
                       </ul>
                     )}
                     <p className="portfolio-meta">{experience.tech.join(', ')}</p>
-                  </details>
+                  </PortfolioDisclosure>
                 </div>
               )
             })}

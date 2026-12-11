@@ -15,12 +15,9 @@ type SiteProfile = {
   primaryTechnologies: string[]
   contactHeadline: string
   location: string
-  email: string
   linkedin: string
   github: string
   siteUrl: string
-  resumePdf: string
-  profileImage: string
   resumePdfUrl: string
   profileImageUrl: string
 }
@@ -49,7 +46,15 @@ type Project = {
 }
 
 export const SITE_PROFILE: SiteProfile = {
-  ...profile,
+  name: profile.name,
+  title: profile.title,
+  summary: profile.summary,
+  primaryTechnologies: profile.primaryTechnologies,
+  contactHeadline: profile.contactHeadline,
+  location: profile.location,
+  linkedin: profile.linkedin,
+  github: profile.github,
+  siteUrl: profile.siteUrl,
   resumePdfUrl: withBasePath(profile.resumePdf),
   profileImageUrl: withBasePath(profile.profileImage),
 }

@@ -300,7 +300,7 @@
 .portfolio-project {
   display: grid;
   grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(1.5rem, 4vw, 4rem);
   padding: clamp(1.25rem, 3.7vw, 3rem);
   background: hsl(var(--accent));
@@ -368,6 +368,15 @@
 .portfolio-disclosure summary {
   width: fit-content;
   cursor: pointer;
+}
+
+.portfolio-disclosure-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.portfolio-disclosure-panel > div {
+  overflow: hidden;
 }
 
 .portfolio-disclosure ul {
@@ -460,7 +469,7 @@
   color: white;
 }
 
-.portfolio-email {
+.portfolio-contact-primary {
   display: inline-block;
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.65vw, 2.5rem);
@@ -542,6 +551,10 @@
   }
 
   .portfolio-portrait {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 1rem;
     width: min(100%, 25rem);
     justify-self: start;
   }

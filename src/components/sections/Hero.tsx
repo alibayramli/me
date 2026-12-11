@@ -21,13 +21,6 @@ const Hero = () => {
           </a>
           <div className="portfolio-socials">
             <a
-              href={`mailto:${SITE_PROFILE.email}`}
-              data-umami-event="email-click"
-              data-umami-event-placement="hero"
-            >
-              Email
-            </a>
-            <a
               href={SITE_PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"

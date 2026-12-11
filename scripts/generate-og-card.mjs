@@ -20,7 +20,7 @@ const escapeXml = (value) =>
     .replaceAll("'", '&#39;')
 
 const technologySummary = profile.primaryTechnologies.join(' / ')
-const experienceMatch = profile.summary.match(/\d+\+\s+years/i)
+const experienceMatch = (profile.resumeSummary ?? profile.summary).match(/\d+\+\s+years/i)
 const experienceSummary = [experienceMatch?.[0], ...profile.focusAreas].filter(Boolean).join(' / ')
 
 const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">

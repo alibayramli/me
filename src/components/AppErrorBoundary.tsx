@@ -45,12 +45,15 @@ class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorBoundary
               Reload page
             </button>
             <a
-              href={`mailto:${SITE_PROFILE.email}`}
+              href={SITE_PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-border px-5 py-2.5 text-sm font-semibold"
-              data-umami-event="email-click"
+              data-umami-event="profile-link-click"
+              data-umami-event-platform="linkedin"
               data-umami-event-placement="error-fallback"
             >
-              Report issue
+              Contact me on LinkedIn
             </a>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">{this.state.error.message}</p>

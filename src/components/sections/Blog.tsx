@@ -16,7 +16,7 @@ const Blog = ({ posts }: BlogProps) => {
   return (
     <section id="blog" className="portfolio-section portfolio-writing">
       <div className="portfolio-section-heading">
-        <h2>Writing</h2>
+        <h2>Blog</h2>
         <a
           href={withBasePath('blog/')}
           data-umami-event="blog-index-open"

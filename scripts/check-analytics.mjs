@@ -13,9 +13,8 @@ const requiredEventPlacements = [
   ['article-open', 'tag-index'],
   ['blog-index-open', 'article-footer'],
   ['blog-index-open', 'home-blog-header'],
-  ['email-click', 'article-footer'],
-  ['email-click', 'contact-primary'],
-  ['email-click', 'hero'],
+  ['profile-link-click', 'article-footer'],
+  ['profile-link-click', 'contact-primary'],
   ['profile-link-click', 'contact-secondary'],
   ['profile-link-click', 'hero'],
   ['project-link-click', 'card-footer'],
@@ -24,7 +23,8 @@ const requiredEventPlacements = [
 const requiredProfilePlacements = [
   ['github', 'contact-secondary'],
   ['github', 'hero'],
-  ['linkedin', 'contact-secondary'],
+  ['linkedin', 'article-footer'],
+  ['linkedin', 'contact-primary'],
   ['linkedin', 'hero'],
 ]
 
@@ -41,16 +41,12 @@ const declarativeEventSchemas = {
     requiredProperties: [],
     placements: ['article-footer', 'home-blog-header'],
   },
-  'email-click': {
-    requiredProperties: [],
-    placements: ['article-footer', 'contact-primary', 'hero'],
-  },
   'profile-link-click': {
     allowedProperties: {
       platform: ['github', 'linkedin'],
     },
     requiredProperties: ['platform'],
-    placements: ['contact-secondary', 'hero'],
+    placements: ['article-footer', 'contact-primary', 'contact-secondary', 'hero'],
   },
   'project-link-click': {
     allowedProperties: {
@@ -309,11 +305,11 @@ for (const placement of ['navigation-desktop', 'navigation-mobile']) {
 }
 
 const errorFallbackPattern = new RegExp(
-  `${compiledStringDelimiter}data-umami-event${compiledStringDelimiter}\\s*:\\s*${compiledStringDelimiter}email-click${compiledStringDelimiter}[^}]{0,250}${compiledStringDelimiter}data-umami-event-placement${compiledStringDelimiter}\\s*:\\s*${compiledStringDelimiter}error-fallback${compiledStringDelimiter}`,
+  `${compiledStringDelimiter}data-umami-event${compiledStringDelimiter}\\s*:\\s*${compiledStringDelimiter}profile-link-click${compiledStringDelimiter}[^}]{0,250}${compiledStringDelimiter}data-umami-event-placement${compiledStringDelimiter}\\s*:\\s*${compiledStringDelimiter}error-fallback${compiledStringDelimiter}`,
 )
 
 if (!errorFallbackPattern.test(javascriptOutput)) {
-  fail('error fallback tracking is missing its email-click association')
+  fail('error fallback tracking is missing its profile-link-click association')
 }
 
 console.log(

@@ -1,3 +1,4 @@
+import PortfolioDisclosure from '@/components/PortfolioDisclosure'
 import templatePulseDashboard from '@/content/blog/introducing-template-pulse/template-health.png'
 import { PROJECTS, withBasePath } from '@/lib/portfolio-data'
 
@@ -8,7 +9,7 @@ const Projects = () => (
     className="portfolio-section portfolio-projects"
   >
     <div className="portfolio-section-heading">
-      <h2 id="projects-title">Selected work</h2>
+      <h2 id="projects-title">Featured project</h2>
     </div>
 
     {PROJECTS.map(({ title, description, tech, links, caseStudy }) => (
@@ -51,14 +52,13 @@ const Projects = () => (
           )}
 
           {caseStudy.length > 0 && (
-            <details className="portfolio-disclosure">
-              <summary>Implementation details</summary>
+            <PortfolioDisclosure label="Implementation details">
               <ul>
                 {caseStudy.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </details>
+            </PortfolioDisclosure>
           )}
         </div>
 

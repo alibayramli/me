@@ -42,7 +42,7 @@ const Navigation = ({ page }: NavigationProps) => {
     ? NAV_ITEMS
     : [
         { label: 'Home', href: '' },
-        { label: 'Writing', href: 'blog/' },
+        { label: 'Blog', href: 'blog/' },
       ]
 
   return (
