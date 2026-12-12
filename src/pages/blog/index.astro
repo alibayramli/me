@@ -1,23 +1,22 @@
 ---
 import PostCard from '@/components/blog/PostCard.astro'
 import BlogLayout from '@/layouts/BlogLayout.astro'
-import { getBlogPosts, getTagMap } from '@/lib/blog'
-import { withBasePath } from '@/lib/portfolio-data'
+import { BLOG_DESCRIPTION, getBlogPosts, getTagMap } from '@/lib/blog'
+import { SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
 const posts = await getBlogPosts({ includeDrafts: false })
 const tags = getTagMap(posts)
-const title = 'Blog | Ali Bayramli'
-const description = 'Ali Bayramli writes about building software with Backstage.'
+const title = `Blog | ${SITE_PROFILE.name}`
 ---
 
-<BlogLayout title={title} description={description}>
+<BlogLayout title={title} description={BLOG_DESCRIPTION}>
   <section class="px-6 pb-24 pt-36 md:pt-40">
     <div class="mx-auto max-w-6xl">
       <h1 class="mb-8 text-3xl font-bold leading-tight md:text-5xl">Blog</h1>
       {posts.length > 0 ? (
         <div class="grid gap-6 md:grid-cols-2">
           {posts.map((post) => (
-            <PostCard post={post} placement="blog-index" showDraft={import.meta.env.DEV} />
+            <PostCard post={post} placement="blog-index" />
           ))}
         </div>
       ) : (

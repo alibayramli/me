@@ -39,7 +39,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" x
   <text x="126" y="398" fill="#1E2C42" font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700">${escapeXml(technologySummary)}</text>
   <text x="126" y="448" fill="#4A5C73" font-family="'Segoe UI', Arial, sans-serif" font-size="26">${escapeXml(experienceSummary)}</text>
   <rect x="126" y="490" width="376" height="38" rx="19" fill="#E7EFF8" />
-  <text x="152" y="515" fill="#4B74AD" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700">alibayramli.github.io/me/</text>
+  <text x="152" y="515" fill="#4B74AD" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700">${escapeXml(profile.siteUrl.replace(/^https?:\/\//, ''))}</text>
 </svg>
 `
 

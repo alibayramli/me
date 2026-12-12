@@ -14,7 +14,7 @@ const Blog = ({ posts }: BlogProps) => {
   }
 
   return (
-    <section id="blog" className="portfolio-section portfolio-writing">
+    <section id="blog" className="portfolio-section">
       <div className="portfolio-section-heading">
         <h2>Blog</h2>
         <a

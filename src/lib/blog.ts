@@ -1,9 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { slugifyTag } from '@/lib/blog-format'
 import type { BlogPostSummary } from '@/lib/blog-types'
-import { withBasePath } from '@/lib/portfolio-data'
+import { SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
 export { formatBlogDate, slugifyTag } from '@/lib/blog-format'
+
+export const BLOG_DESCRIPTION = `${SITE_PROFILE.name} writes about building software with Backstage.`
 
 const WORDS_PER_MINUTE = 220
 
@@ -13,18 +15,14 @@ type GetBlogPostsOptions = {
   includeDrafts?: boolean
 }
 
-export function isPublishedPost(post: BlogPost, now = new Date()) {
-  return !post.data.draft && post.data.publishDate.getTime() <= now.getTime()
-}
-
 export async function getBlogPosts({
   includeDrafts = import.meta.env.DEV,
 }: GetBlogPostsOptions = {}) {
-  const now = new Date()
+  const now = Date.now()
   const posts = await getCollection('blog')
 
   return posts
-    .filter((post) => includeDrafts || isPublishedPost(post, now))
+    .filter(({ data }) => includeDrafts || (!data.draft && data.publishDate.getTime() <= now))
     .sort((left, right) => right.data.publishDate.getTime() - left.data.publishDate.getTime())
 }
 

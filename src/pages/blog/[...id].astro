@@ -1,16 +1,10 @@
 ---
 import { Image } from 'astro:assets'
-import { getCollection, render, type CollectionEntry } from 'astro:content'
+import { render, type CollectionEntry } from 'astro:content'
 import { ArrowLeft, Clock3 } from 'lucide-react'
 import ArticleReadTracker from '@/components/blog/ArticleReadTracker.astro'
 import BlogLayout from '@/layouts/BlogLayout.astro'
-import {
-  formatBlogDate,
-  getPostUrl,
-  getReadingMinutes,
-  isPublishedPost,
-  slugifyTag,
-} from '@/lib/blog'
+import { formatBlogDate, getBlogPosts, getPostUrl, getReadingMinutes, slugifyTag } from '@/lib/blog'
 import { SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
 type Props = {
@@ -18,11 +12,9 @@ type Props = {
 }
 
 export async function getStaticPaths() {
-  const now = new Date()
-  const posts = await getCollection('blog')
-  const visiblePosts = posts.filter((post) => import.meta.env.DEV || isPublishedPost(post, now))
+  const posts = await getBlogPosts()
 
-  return visiblePosts.map((post) => ({
+  return posts.map((post) => ({
     params: { id: post.id },
     props: { post },
   }))

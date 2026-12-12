@@ -3,11 +3,7 @@ import templatePulseDashboard from '@/content/blog/introducing-template-pulse/te
 import { PROJECTS, withBasePath } from '@/lib/portfolio-data'
 
 const Projects = () => (
-  <section
-    id="projects"
-    aria-labelledby="projects-title"
-    className="portfolio-section portfolio-projects"
-  >
+  <section id="projects" aria-labelledby="projects-title" className="portfolio-section">
     <div className="portfolio-section-heading">
       <h2 id="projects-title">Featured project</h2>
     </div>
@@ -63,7 +59,7 @@ const Projects = () => (
         </div>
 
         {title === 'Template Pulse' && (
-          <figure className="portfolio-project-visual">
+          <figure>
             <div className="portfolio-project-window">
               <img
                 src={templatePulseDashboard.src}

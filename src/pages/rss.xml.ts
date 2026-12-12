@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss'
-import { getBlogPosts, getPostUrl } from '@/lib/blog'
+import { BLOG_DESCRIPTION, getBlogPosts, getPostUrl } from '@/lib/blog'
 import { SITE_PROFILE } from '@/lib/portfolio-data'
 
 export async function GET() {
@@ -7,9 +7,8 @@ export async function GET() {
 
   return rss({
     title: `${SITE_PROFILE.name} - Blog`,
-    description:
-      'Practical notes on internal developer platforms, Backstage, developer experience, and platform-minded product engineering.',
-    site: new URL(SITE_PROFILE.siteUrl),
+    description: BLOG_DESCRIPTION,
+    site: new URL('blog/', SITE_PROFILE.siteUrl),
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

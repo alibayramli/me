@@ -6,7 +6,7 @@ const Hero = () => {
 
   return (
     <section id="hero" className="portfolio-hero" aria-labelledby="hero-title">
-      <div className="portfolio-hero-copy">
+      <div>
         <p className="portfolio-kicker">{SITE_PROFILE.title}</p>
         <h1 id="hero-title">{SITE_PROFILE.name}</h1>
         <p className="portfolio-intro">{SITE_PROFILE.summary}</p>

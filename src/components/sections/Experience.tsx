@@ -2,12 +2,12 @@ import PortfolioDisclosure from '@/components/PortfolioDisclosure'
 import { EXPERIENCE_GROUPS } from '@/lib/portfolio-data'
 
 const Experience = () => (
-  <section id="experience" className="portfolio-section portfolio-experience">
+  <section id="experience" className="portfolio-section">
     <div className="portfolio-section-heading">
       <h2>Experience</h2>
     </div>
 
-    <div className="portfolio-career">
+    <div>
       {EXPERIENCE_GROUPS.map((group) => (
         <article key={group.company + group.roles[0].period} className="portfolio-employer">
           <h3>{group.company}</h3>

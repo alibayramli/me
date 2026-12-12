@@ -1,9 +1,9 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
 import { ArrowLeft } from 'lucide-react'
 import PostCard from '@/components/blog/PostCard.astro'
 import BlogLayout from '@/layouts/BlogLayout.astro'
-import { getTagMap, isPublishedPost, slugifyTag } from '@/lib/blog'
+import { getBlogPosts, getTagMap, slugifyTag } from '@/lib/blog'
 import { SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
 type Props = {
@@ -12,18 +12,14 @@ type Props = {
 }
 
 export async function getStaticPaths() {
-  const now = new Date()
-  const allPosts = await getCollection('blog')
-  const posts = allPosts.filter((post) => import.meta.env.DEV || isPublishedPost(post, now))
+  const posts = await getBlogPosts()
   const tags = getTagMap(posts)
 
   return [...tags].map(([tag, label]) => ({
     params: { tag },
     props: {
       label,
-      posts: posts
-        .filter((post) => post.data.tags.some((value) => slugifyTag(value) === tag))
-        .sort((left, right) => right.data.publishDate.getTime() - left.data.publishDate.getTime()),
+      posts: posts.filter((post) => post.data.tags.some((value) => slugifyTag(value) === tag)),
     },
   }))
 }

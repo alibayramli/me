@@ -6,6 +6,7 @@ import '@/portfolio.css'
 type Props = {
   title: string
   description: string
+  canonicalPath?: string
   image?: string
   imageAlt?: string
   pageType?: 'article' | 'website'
@@ -19,6 +20,7 @@ type Props = {
 const {
   title,
   description,
+  canonicalPath = Astro.url.pathname,
   image,
   imageAlt = 'Ali Bayramli portfolio preview card',
   pageType = 'website',
@@ -30,7 +32,7 @@ const {
 } = Astro.props
 
 const site = Astro.site ?? new URL(SITE_PROFILE.siteUrl)
-const canonicalUrl = new URL(Astro.url.pathname, site)
+const canonicalUrl = new URL(canonicalPath, site)
 const baseUrl = import.meta.env.BASE_URL
 const socialImageUrl = new URL(image ?? `${baseUrl}og-card.png`, site)
 const rssUrl = new URL(`${baseUrl}rss.xml`, site)
@@ -103,17 +105,24 @@ const safeStructuredData = structuredData
     ) : null}
     <script is:inline>
       ;(() => {
-        try {
-          const theme = window.localStorage.getItem('portfolio-theme')
-          const prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-
+        const themeKey = 'portfolio-theme'
+        const applyTheme = (theme) => {
+          const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
           document.documentElement.classList.toggle(
             'dark',
             theme === 'dark' || (theme !== 'light' && prefersDark),
           )
+        }
+        try {
+          const storage = window.localStorage
+          applyTheme(storage.getItem(themeKey))
+          window.addEventListener('storage', (event) => {
+            if (event.storageArea === storage && (event.key === themeKey || event.key === null)) {
+              applyTheme(storage.getItem(themeKey))
+            }
+          })
         } catch {
-          // Theme storage can be unavailable in privacy-restricted browser contexts.
+          applyTheme(null)
         }
       })()
     </script>
