@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react'
-import { SITE_PROFILE } from '@/lib/portfolio-data'
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
+import { SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
 const Hero = () => {
   const [imageFailed, setImageFailed] = useState(false)
@@ -18,6 +19,7 @@ const Hero = () => {
         <div className="portfolio-hero-links">
           <a className="portfolio-button" href="#projects">
             View work
+            <ArrowDown size={17} aria-hidden="true" />
           </a>
           <div className="portfolio-socials">
             <a
@@ -29,6 +31,7 @@ const Hero = () => {
               data-umami-event-placement="hero"
             >
               LinkedIn
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <a
               href={SITE_PROFILE.github}
@@ -39,30 +42,27 @@ const Hero = () => {
               data-umami-event-placement="hero"
             >
               GitHub
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
       </div>
 
       <figure className="portfolio-portrait">
-        <div className="portfolio-portrait-mount">
-          {imageFailed ? (
-            <span className="portfolio-portrait-fallback" aria-hidden="true">
-              AB
-            </span>
-          ) : (
-            <img
-              src={SITE_PROFILE.profileImageUrl}
-              alt={SITE_PROFILE.name}
-              width={772}
-              height={772}
-              fetchPriority="high"
-              decoding="async"
-              onError={() => setImageFailed(true)}
-            />
-          )}
-        </div>
-        <figcaption className="portfolio-meta">{SITE_PROFILE.location}</figcaption>
+        <img
+          className={imageFailed ? 'portfolio-portrait-fallback' : undefined}
+          src={imageFailed ? withBasePath('logo.svg') : SITE_PROFILE.profileImageUrl}
+          alt={imageFailed ? '' : SITE_PROFILE.name}
+          width={772}
+          height={772}
+          fetchPriority="high"
+          decoding="async"
+          onError={() => setImageFailed(true)}
+        />
+        <figcaption className="portfolio-meta">
+          <MapPin size={15} aria-hidden="true" />
+          {SITE_PROFILE.location}
+        </figcaption>
       </figure>
     </section>
   )

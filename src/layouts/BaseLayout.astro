@@ -50,8 +50,8 @@ const safeStructuredData = structuredData
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
-    <link rel="shortcut icon" href={`${baseUrl}favicon.ico`} />
+    <link rel="icon" href={`${baseUrl}favicon.ico?v=3`} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={`${baseUrl}logo.svg`} />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -85,7 +85,7 @@ const safeStructuredData = structuredData
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap"
     />
     {preloadProfileImage ? (
       <link rel="preload" as="image" href={SITE_PROFILE.profileImageUrl} fetchpriority="high" />

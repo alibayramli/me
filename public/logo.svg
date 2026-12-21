@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -180 896 896" role="img" aria-labelledby="title">
+  <title id="title">Ali Bayramli — AB</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      g { fill: #f3f2f1; }
+    }
+  </style>
+  <g fill="#1c1f21" fill-rule="evenodd">
+    <path d="M0 536 290 0H570L379 416H205L140 536ZM252 314H394L337 134Z" />
+    <path d="M358 536 604 0H700C805 0 868 61 868 143C868 191 842 230 800 252C861 274 896 318 896 376C896 472 816 536 702 536ZM552 210H676C716 210 741 190 741 158C741 127 719 108 680 108H599ZM535 434H674C725 434 756 410 756 372C756 334 728 312 685 312H535Z" />
+  </g>
+</svg>

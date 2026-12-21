@@ -17,7 +17,7 @@ const PostTopics = ({ tags }: { tags: string[] }) => (
       <li key={tag}>
         <a
           href={withBasePath(`blog/tags/${slugifyTag(tag)}/`)}
-          className="inline-flex rounded-md border border-primary/20 bg-primary/[0.07] px-2.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/[0.13] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="inline-flex rounded-md border bg-muted px-2.5 py-1.5 text-xs font-medium transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           {tag}
         </a>
@@ -41,7 +41,7 @@ const BlogPostCard = ({
   return (
     <article
       className={cn(
-        'glass flex h-full flex-col rounded-3xl p-6 transition-colors hover:border-primary/30',
+        'flex h-full flex-col rounded-lg border bg-card p-6 transition-colors hover:border-primary/40',
         featured &&
           'md:grid md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8 md:p-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12 lg:p-10',
       )}

@@ -2,11 +2,17 @@
   --portfolio-rule: hsl(var(--border));
   --portfolio-ink: hsl(var(--foreground));
   --portfolio-secondary: hsl(var(--muted-foreground));
-  --portfolio-violet: hsl(var(--primary));
+  --portfolio-link: hsl(var(--primary));
+  --portfolio-mark: #477da5;
+  /* Angle of the cut between the two initials in the AB mark. */
+  --portfolio-slant: 24.6deg;
   --portfolio-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
-  --portfolio-brand: #4c31c9;
   --portfolio-gutter: clamp(1.25rem, 5.5vw, 5rem);
   --portfolio-scroll-offset: 6.5rem;
+}
+
+.dark {
+  --portfolio-mark: var(--portfolio-link);
 }
 
 .portfolio-frame {
@@ -20,8 +26,8 @@
   top: 0.75rem;
   left: var(--portfolio-gutter);
   transform: translateY(-180%);
-  background: var(--portfolio-brand);
-  color: white;
+  background: var(--portfolio-ink);
+  color: hsl(var(--background));
   padding: 0.65rem 1rem;
 }
 
@@ -54,16 +60,6 @@
 .site-monogram {
   grid-area: mark;
   justify-self: start;
-  display: grid;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  place-items: center;
-  background: var(--portfolio-brand);
-  color: white;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.075em;
 }
 
 .site-navigation,
@@ -71,12 +67,13 @@
   display: flex;
   align-items: center;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 550;
 }
 
 .site-navigation {
   grid-area: nav;
   gap: clamp(1.25rem, 3vw, 2.75rem);
+  color: var(--portfolio-secondary);
 }
 
 .site-actions {
@@ -101,13 +98,21 @@
 .site-theme {
   width: 2.5rem;
   border: 1px solid var(--portfolio-rule);
+  border-radius: var(--radius);
   cursor: pointer;
+}
+
+.site-header :is(a, button),
+.portfolio :is(a, summary) {
+  transition:
+    color 150ms,
+    background-color 150ms;
 }
 
 .site-navigation a:hover,
 .site-resume:hover,
 .site-theme:hover {
-  color: var(--portfolio-violet);
+  color: var(--portfolio-link);
 }
 
 .site-theme:hover {
@@ -116,7 +121,7 @@
 
 .site-header :is(a, button):focus-visible,
 .portfolio :is(a, summary):focus-visible {
-  outline: 2px solid var(--portfolio-violet);
+  outline: 2px solid var(--portfolio-link);
   outline-offset: 4px;
 }
 
@@ -133,8 +138,7 @@
 }
 
 .portfolio-kicker,
-.portfolio-meta,
-.portfolio-project-caption {
+.portfolio-meta {
   color: var(--portfolio-secondary);
   font-family: var(--portfolio-mono);
   font-size: 0.8125rem;
@@ -142,36 +146,47 @@
 }
 
 .portfolio-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
   margin-bottom: 0.85rem;
-  color: var(--portfolio-violet);
   font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.portfolio-kicker::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.95rem;
+  margin-left: 0.22rem;
+  border-inline: 0.3rem solid var(--portfolio-mark);
+  transform: skewX(calc(-1 * var(--portfolio-slant)));
 }
 
 .portfolio-hero h1 {
   margin-left: -0.04em;
-  font-size: clamp(3.75rem, 8.55vw, 8rem);
-  font-weight: 750;
-  letter-spacing: -0.05em;
-  line-height: 0.91;
-  word-spacing: 0.045em;
+  font-size: clamp(3.25rem, 8.35vw, 7.7rem);
+  font-weight: 665;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .portfolio-intro {
-  max-width: 35rem;
-  margin-top: 1.5rem;
+  max-width: 34rem;
+  margin-top: 1.25rem;
   color: var(--portfolio-secondary);
-  font-size: clamp(1.05rem, 1.55vw, 1.3125rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  letter-spacing: -0.01em;
   line-height: 1.55;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .portfolio-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 0.75rem;
+  row-gap: 0.3rem;
   margin-top: 1.15rem;
   font-family: var(--portfolio-mono);
   font-size: 0.875rem;
@@ -184,18 +199,20 @@
   display: inline-block;
   width: 1px;
   height: 0.72em;
-  margin-right: 0.75rem;
-  background: var(--portfolio-rule);
+  margin-inline: 0.8rem;
+  background: var(--portfolio-mark);
+  transform: skewX(calc(-1 * var(--portfolio-slant)));
 }
 
 .portfolio-hero-links,
+.portfolio-project-links,
 .portfolio-socials {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem 1.25rem;
   font-size: 0.9375rem;
-  font-weight: 650;
+  font-weight: 550;
 }
 
 .portfolio-hero-links {
@@ -203,29 +220,30 @@
   margin-top: 1.75rem;
 }
 
-.portfolio-socials a {
-  text-decoration: underline;
-  text-decoration-color: var(--portfolio-rule);
-  text-underline-offset: 0.23em;
+.portfolio-hero-links .portfolio-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .portfolio-socials a:hover {
-  color: var(--portfolio-violet);
-  text-decoration-color: currentColor;
+  color: var(--portfolio-link);
 }
 
 .portfolio-button {
   display: inline-flex;
   min-height: 2.875rem;
   align-items: center;
+  gap: 0.85rem;
+  border-radius: var(--radius);
   padding-inline: 1.2rem;
-  background: var(--portfolio-brand);
-  color: white;
+  background: var(--portfolio-ink);
+  color: hsl(var(--background));
 }
 
-.portfolio-button:hover,
-.site-monogram:hover {
-  background: #3d24ac;
+.portfolio-button:hover {
+  background: var(--portfolio-link);
+  color: hsl(var(--primary-foreground));
 }
 
 .portfolio-portrait {
@@ -233,36 +251,37 @@
   justify-self: end;
 }
 
-.portfolio-portrait-mount {
-  border: 1px solid var(--portfolio-rule);
-}
-
-.portfolio-portrait img,
-.portfolio-portrait-fallback {
+.portfolio-portrait img {
   width: 100%;
   aspect-ratio: 1;
+  border-radius: var(--radius);
   object-fit: cover;
-  filter: grayscale(1);
+  filter: saturate(0.85);
 }
 
-.portfolio-portrait-fallback {
-  display: grid;
-  place-items: center;
+.portfolio-portrait img.portfolio-portrait-fallback {
+  padding: 18%;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
   background: hsl(var(--accent));
-  color: var(--portfolio-ink);
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 9vw, 7rem);
-  font-weight: 800;
-  letter-spacing: -0.075em;
 }
 
 .portfolio-portrait figcaption {
-  margin-top: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.85rem;
+}
+
+.portfolio-portrait svg {
+  flex-shrink: 0;
+  color: var(--portfolio-link);
 }
 
 .portfolio-section {
-  padding-block: 1.4rem clamp(3rem, 5vw, 4.75rem);
-  border-top: 1px solid var(--portfolio-ink);
+  padding-block: 1.85rem clamp(3rem, 5vw, 4.75rem);
+  border-top: 1px solid var(--portfolio-rule);
 }
 
 .portfolio-section-heading {
@@ -275,16 +294,15 @@
 }
 
 .portfolio-section-heading h2 {
-  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
-  font-weight: 730;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  font-weight: 660;
+  letter-spacing: -0.04em;
   line-height: 1.05;
 }
 
 .portfolio-section-heading a,
-.portfolio-project-links a,
 .portfolio-disclosure summary {
-  color: var(--portfolio-violet);
+  color: var(--portfolio-link);
   font-size: 0.9375rem;
   font-weight: 650;
   text-decoration: underline;
@@ -292,7 +310,6 @@
 }
 
 .portfolio-section-heading a:hover,
-.portfolio-project-links a:hover,
 .portfolio-disclosure summary:hover {
   color: var(--portfolio-ink);
 }
@@ -302,8 +319,10 @@
   grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(1.25rem, 3.7vw, 3rem);
-  background: hsl(var(--accent));
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: var(--radius);
+  background: hsl(var(--card));
 }
 
 .portfolio-project + .portfolio-project {
@@ -312,10 +331,10 @@
 
 .portfolio-project-copy h3,
 .portfolio-contact h2 {
-  font-size: clamp(2.2rem, 4.3vw, 4rem);
-  font-weight: 735;
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
+  font-weight: 650;
   letter-spacing: -0.045em;
-  line-height: 0.98;
+  line-height: 1.05;
 }
 
 .portfolio-project-copy > p:not(.portfolio-project-stack),
@@ -327,29 +346,83 @@
   text-wrap: pretty;
 }
 
-.portfolio-project-stack,
-.portfolio-project-caption {
-  margin-top: 0.75rem;
-}
-
 .portfolio-project-stack {
+  margin-top: 0.75rem;
   color: var(--portfolio-secondary);
   font-family: var(--portfolio-mono);
   font-size: 0.8125rem;
   line-height: 1.55;
+  text-wrap: balance;
 }
 
 .portfolio-project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.2rem;
-  margin-top: 1.15rem;
+  column-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-top: 1.5rem;
+}
+
+.portfolio-project-links a,
+.portfolio-project-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+}
+
+.portfolio-project-links a:not(.portfolio-button):hover,
+.portfolio-project-caption,
+.portfolio-project-copy summary:hover {
+  color: var(--portfolio-link);
+}
+
+.portfolio-project-copy summary {
+  padding-block: 0.3rem;
+  color: var(--portfolio-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.portfolio-project-caption {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.portfolio-project-preview:is(:hover, :focus-visible) .portfolio-project-caption {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@keyframes view-work-arrow {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-hero-links .portfolio-button svg {
+    animation: view-work-arrow 2.4s ease-in-out infinite;
+  }
+
+  .portfolio-project-caption svg {
+    transition: transform 150ms ease-out;
+  }
+
+  .portfolio-project-preview:hover .portfolio-project-caption svg {
+    transform: translateX(3px);
+  }
 }
 
 .portfolio-project-window {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid hsl(var(--primary) / 0.33);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: calc(var(--radius) - 2px);
   background: hsl(var(--card));
 }
 
@@ -411,7 +484,7 @@
 .portfolio-employer h3,
 .portfolio-post h3 {
   font-size: clamp(1.35rem, 2.25vw, 1.85rem);
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: -0.04em;
   line-height: 1.1;
 }
@@ -432,7 +505,7 @@
 
 .portfolio-role-heading h4 {
   font-size: 1.15rem;
-  font-weight: 720;
+  font-weight: 650;
 }
 
 .portfolio-role-summary,
@@ -454,7 +527,7 @@
 }
 
 .portfolio-post h3 a:hover {
-  color: var(--portfolio-violet);
+  color: var(--portfolio-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -465,15 +538,24 @@
   align-items: center;
   gap: 1.5rem 2rem;
   padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--portfolio-brand);
-  color: white;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(
+      calc(90deg + var(--portfolio-slant)),
+      transparent 80%,
+      #ffffff09 80% 86%,
+      transparent 86% 88%,
+      #ffffff09 88% 94%,
+      transparent 94%
+    ),
+    hsl(var(--charcoal));
+  color: hsl(var(--paper));
 }
 
 .portfolio-contact-primary {
   display: inline-block;
-  font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.65vw, 2.5rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
   overflow-wrap: anywhere;
@@ -484,10 +566,12 @@
 
 .portfolio-contact .portfolio-socials {
   margin-top: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
 }
 
 .portfolio-contact a:hover {
-  color: #ebe2ff;
+  color: #91bfe3;
 }
 
 .portfolio-contact a:focus-visible {
@@ -502,6 +586,14 @@
 }
 
 @media (max-width: 48rem) {
+  .portfolio-stack {
+    font-size: clamp(0.75rem, 3.35vw, 0.8125rem);
+  }
+
+  .portfolio-stack li + li::before {
+    margin-inline: clamp(0.15rem, 5vw - 0.85rem, 0.45rem);
+  }
+
   .portfolio-project,
   .portfolio-contact {
     grid-template-columns: 1fr;
@@ -547,22 +639,37 @@
   }
 
   .portfolio-hero h1 {
-    font-size: clamp(3rem, 12vw, 5rem);
+    font-size: clamp(2.75rem, 15vw, 5rem);
+  }
+
+  .portfolio-hero-links,
+  .portfolio-project-links,
+  .portfolio-socials {
+    column-gap: clamp(0.6rem, 10vw - 1.4rem, 1rem);
+    font-size: 0.875rem;
+  }
+
+  .portfolio-button {
+    gap: 0.5rem;
+    padding-inline: clamp(0.6rem, 10vw - 1.4rem, 1rem);
   }
 
   .portfolio-portrait {
     display: grid;
     grid-template-columns: 3fr 2fr;
-    align-items: end;
+    align-items: center;
     gap: 1rem;
     width: min(100%, 25rem);
     justify-self: start;
   }
 
-  .portfolio-portrait img,
-  .portfolio-portrait-fallback {
+  .portfolio-portrait img {
     aspect-ratio: 5 / 4;
     object-position: center 12%;
+  }
+
+  .portfolio-portrait figcaption {
+    padding-top: 0;
   }
 
   .portfolio-employer,

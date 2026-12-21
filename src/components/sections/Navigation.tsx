@@ -53,7 +53,7 @@ const Navigation = ({ page }: NavigationProps) => {
           href={home ? '#main-content' : withBasePath('')}
           aria-label={`${SITE_PROFILE.name} home`}
         >
-          AB
+          <img src={withBasePath('logo.svg')} alt="" width={44} height={44} />
         </a>
 
         <nav className="site-navigation" aria-label="Main navigation">

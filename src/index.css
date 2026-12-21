@@ -3,34 +3,33 @@
 
 @layer base {
   :root {
-    --background: 42 31% 96%;
-    --foreground: 257 21% 12%;
-    --card: 44 44% 99%;
-    --primary: 251 68% 46%;
+    --paper: 40 29% 96%;
+    --charcoal: 35 7% 12%;
+    --background: var(--paper);
+    --foreground: var(--charcoal);
+    --card: 0 0% 100%;
+    --primary: 207 49% 36%;
     --primary-foreground: 0 0% 100%;
-    --muted: 42 16% 91%;
-    --muted-foreground: 254 8% 36%;
-    --accent: 253 59% 91%;
-    --accent-foreground: 257 21% 12%;
-    --border: 253 12% 80%;
-    --ring: 251 68% 46%;
-    --radius: 0.75rem;
-    --font-display: 'Bricolage Grotesque', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --font-body: 'DM Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --muted: 38 16% 92%;
+    --muted-foreground: 30 5% 30%;
+    --accent: 38 16% 90%;
+    --accent-foreground: var(--foreground);
+    --border: 38 12% 81%;
+    --ring: var(--primary);
+    --radius: 0.5rem;
+    --font-body: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   }
 
   .dark {
-    --background: 255 16% 10%;
-    --foreground: 42 23% 94%;
-    --card: 254 17% 13%;
-    --primary: 254 100% 80%;
-    --primary-foreground: 255 24% 11%;
-    --muted: 253 14% 17%;
-    --muted-foreground: 251 12% 71%;
-    --accent: 254 25% 20%;
-    --accent-foreground: 42 23% 94%;
-    --border: 254 15% 30%;
-    --ring: 254 100% 80%;
+    --background: 35 6% 8%;
+    --foreground: var(--paper);
+    --card: 35 6% 13%;
+    --primary: 207 60% 73%;
+    --primary-foreground: var(--background);
+    --muted: 35 5% 17%;
+    --muted-foreground: 38 8% 74%;
+    --accent: 35 5% 19%;
+    --border: 35 6% 26%;
   }
 }
 
@@ -58,22 +57,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-  }
-}
-
-@layer utilities {
-  .glass {
-    @apply border backdrop-blur-xs;
-    background-color: hsl(var(--card) / 0.82);
-    border-color: hsl(var(--border) / 0.78);
-    box-shadow: 0 20px 48px -36px hsl(220 34% 12% / 0.16);
-  }
-
-  .dark .glass {
-    background-color: hsl(var(--card) / 0.9);
-    box-shadow: 0 24px 54px -40px hsl(220 50% 2% / 0.42);
+    letter-spacing: -0.035em;
   }
 }
 
@@ -112,7 +96,7 @@
   }
 
   .blog-prose :where(blockquote) {
-    border-radius: 0 0.9rem 0.9rem 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
     background: hsl(var(--primary) / 0.055);
     padding: 0.8rem 1.25rem;
   }
@@ -133,14 +117,14 @@
   .blog-prose :where(pre) {
     overflow-x: auto;
     border: 1px solid hsl(var(--border) / 0.8);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     padding: 1.25rem;
-    box-shadow: 0 18px 40px -34px hsl(220 35% 12% / 0.28);
+    box-shadow: 0 18px 40px -34px hsl(var(--charcoal) / 0.28);
   }
 
   .blog-prose :where(img) {
     border: 1px solid hsl(var(--border) / 0.8);
-    border-radius: 1rem;
+    border-radius: var(--radius);
   }
 
   .blog-prose :where(table) {

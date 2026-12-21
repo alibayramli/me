@@ -25,7 +25,7 @@ class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorBoundary
 
     return (
       <div className="flex min-h-screen items-center justify-center px-6">
-        <div className="glass max-w-lg rounded-3xl border border-border/70 p-8 text-center">
+        <div className="max-w-lg rounded-lg border bg-card p-8 text-center">
           <div className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary/80">
             Something broke
           </div>
@@ -36,7 +36,7 @@ class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorBoundary
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
             <button
               type="button"
-              className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+              className="inline-flex items-center justify-center rounded-lg bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
               onClick={() => {
                 this.setState({ error: null })
                 window.location.reload()
@@ -48,7 +48,7 @@ class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorBoundary
               href={SITE_PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-border px-5 py-2.5 text-sm font-semibold"
+              className="inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
               data-umami-event="profile-link-click"
               data-umami-event-platform="linkedin"
               data-umami-event-placement="error-fallback"
