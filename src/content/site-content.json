@@ -2,8 +2,8 @@
   "profile": {
     "name": "Ali Bayramli",
     "title": "Senior Full-Stack Engineer",
-    "summary": "I’ve spent 9 years building software, from trading platforms to AI agents that help developers catch errors.",
-    "resumeSummary": "9 years building web applications, from Angular trading interfaces to developer tools built with React, TypeScript and Node.js. I lead full-stack feature development and mentor engineers.",
+    "summary": "I’ve spent around 9 years building software, from trading platforms to AI agents that help developers catch errors.",
+    "resumeSummary": "I have around 9 years of experience in fintech and enterprise software, working mainly with Angular, React, TypeScript and Node.js. I’ve built trading interfaces and AI tools that flag coding errors. At XM, I mentor engineers and help teams automate the setup of new services.",
     "focusAreas": ["Trading", "Enterprise Software", "Developer Experience"],
     "ogTechnologies": ["React", "Angular", "Node.js", "Python"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js", "Python"],
@@ -53,28 +53,31 @@
       "period": "Mar 2024 - Present",
       "location": "Remote",
       "bullets": [
-        "I build AI agents that help developers spot errors during reviews. I use the Azure AI SDK on the Node.js backend and React to show developers what needs attention.",
-        "With 1,000+ developers at XM.com, teams need a consistent way to check their work. I lead development of scorecards that show which engineering standards each service meets.",
+        "With 1,000+ developers at XM, teams need a consistent way to set up new services. I build golden paths in Backstage using templates that automate configuration and access permissions.",
+        "I build AI agents with Node.js and the Azure AI SDK to help developers spot errors during code reviews. I use structured outputs to keep responses in a consistent format and React to show developers what needs attention.",
+        "I also lead development of Backstage scorecards that show teams which engineering standards each service meets.",
         "I help new engineers find their way around the codebase and work through design decisions with the team."
       ],
       "tech": [
+        "Backstage.io",
         "TypeScript",
         "React.js",
         "Node.js",
-        "PostgreSQL",
-        "Backstage.io",
-        "Python",
-        "GitLab CI/CD"
+        "Azure AI SDK",
+        "AI agents",
+        "MCP",
+        "PostgreSQL"
       ],
       "resumeBullets": [
-        "Build AI agents with the Azure AI SDK to flag errors during reviews. Connect the agents to React interfaces through Node.js services.",
-        "Lead development of Backstage scorecards that help teams check software against engineering standards in an organization of 1,000+ developers.",
+        "Develop golden paths in Backstage for an organization of 1,000+ developers. Build reusable templates that configure new services and set access permissions.",
+        "Build AI agents with Node.js and the Azure AI SDK to flag errors during code reviews. Use structured outputs to format responses and show findings in React.",
+        "Lead development of scorecards that show which standards each service meets.",
         "Mentor new engineers and guide frontend and backend design decisions."
       ]
     },
     {
       "company": "XM.com",
-      "role": "Senior Angular Developer",
+      "role": "Frontend Developer",
       "period": "Oct 2023 - Mar 2024",
       "location": "Remote",
       "bullets": [
@@ -134,7 +137,7 @@
         "The API checks separate permissions for personal and organization-wide history.",
         "The optional history module reads from PostgreSQL or SQLite without changing Backstage’s tables. It caches the matching run IDs so new runs don’t shift results between pages."
       ],
-      "resumeDescription": "Built an open-source React dashboard and Node.js API to track Backstage template failures. Added permission checks and wrote SQL queries to calculate success rates and 95th percentile run times in PostgreSQL and SQLite."
+      "resumeDescription": "Built an open-source dashboard for Backstage that shows how long software setup takes and how often it fails. Teams can review failed attempts to see which step went wrong."
     }
   ]
 }
