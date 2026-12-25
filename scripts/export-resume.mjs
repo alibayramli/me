@@ -68,6 +68,7 @@ const LAYOUT = {
     body: 22,
     name: 40,
     title: 25,
+    availability: 18,
     contact: 20,
     section: 24,
     company: 24,
@@ -189,7 +190,7 @@ const buildContactRows = (currentProfile) => [
   ],
 ]
 
-const availabilityLine = () => `${profile.location} | ${profile.availability}`
+const availabilityLine = () => `${profile.location} · ${profile.availability}`
 
 const makeRun = (value, overrides = {}) =>
   new TextRun({
@@ -247,7 +248,9 @@ const makeParagraph = ({
 const createContactParagraphs = () => {
   return [
     makeParagraph({
-      children: [makeRun(availabilityLine(), { size: LAYOUT.sizes.contact })],
+      children: [
+        makeRun(availabilityLine(), { size: LAYOUT.sizes.availability, color: LAYOUT.secondary }),
+      ],
       spacing: { after: LAYOUT.spacing.availabilityAfter, line: LAYOUT.line.contact },
       keepNext: true,
     }),
@@ -513,7 +516,7 @@ const renderPdfHtml = () => {
 
       .availability {
         margin: 0 0 ${twipsToCss(LAYOUT.spacing.availabilityAfter)};
-        font-size: ${halfPointsToCss(LAYOUT.sizes.contact)};
+        font-size: ${halfPointsToCss(LAYOUT.sizes.availability)};
         line-height: ${PDF_LAYOUT.lineHeight.contact};
       }
 
@@ -531,6 +534,7 @@ const renderPdfHtml = () => {
         color: #${LAYOUT.accent};
       }
 
+      .availability,
       .date,
       .tech {
         color: #${LAYOUT.secondary};
