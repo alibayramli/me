@@ -131,18 +131,18 @@
     display: block;
     overflow-x: auto;
   }
+}
 
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
-  }
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
 
-  .dark .astro-code,
-  .dark .astro-code span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-  }
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {

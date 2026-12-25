@@ -5,7 +5,7 @@ import { SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
 export { formatBlogDate, slugifyTag } from '@/lib/blog-format'
 
-export const BLOG_DESCRIPTION = `${SITE_PROFILE.name} writes about building software with Backstage.`
+export const BLOG_DESCRIPTION = `${SITE_PROFILE.name} writes about building enterprise software and improving the developer experience.`
 
 const WORDS_PER_MINUTE = 220
 

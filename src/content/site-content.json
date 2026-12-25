@@ -2,9 +2,10 @@
   "profile": {
     "name": "Ali Bayramli",
     "title": "Senior Full-Stack Engineer",
-    "summary": "I build internal tools with LLMs and automation so developers spend less time checking data and setting up services by hand.",
-    "resumeSummary": "Senior Full-Stack Engineer with 8+ years building and modernizing enterprise web applications, trading platforms and internal developer tooling. Experienced in leading technical initiatives, designing reusable architectures and improving developer productivity.",
-    "focusAreas": ["Web applications", "Internal tools", "Automation"],
+    "summary": "I’ve spent 9 years building software, from trading platforms to AI agents that help developers catch errors.",
+    "resumeSummary": "9 years building web applications, from Angular trading interfaces to developer tools built with React, TypeScript and Node.js. I lead full-stack feature development and mentor engineers.",
+    "focusAreas": ["Trading", "Enterprise Software", "Developer Experience"],
+    "ogTechnologies": ["React", "Angular", "Node.js", "Python"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js", "Python"],
     "availability": "Available for in-office and remote B2B roles",
     "contactHeadline": "I'm available for in-office and remote B2B roles.",
@@ -26,8 +27,8 @@
     ]
   },
   "navigation": [
-    { "label": "Projects", "href": "#projects" },
     { "label": "Experience", "href": "#experience" },
+    { "label": "Projects", "href": "#projects" },
     { "label": "Blog", "href": "blog/" },
     { "label": "Contact", "href": "#contact" }
   ],
@@ -41,8 +42,8 @@
       "skills": ["Node.js", "REST APIs", "PostgreSQL", "Python"]
     },
     {
-      "title": "Engineering Tooling",
-      "skills": ["GitLab CI/CD", "Backstage", "Internal Developer Portals (IDP)"]
+      "title": "Developer tools",
+      "skills": ["Azure AI SDK", "GitLab CI/CD", "Backstage", "Jest"]
     }
   ],
   "experiences": [
@@ -52,10 +53,9 @@
       "period": "Mar 2024 - Present",
       "location": "Remote",
       "bullets": [
-        "Build React and Node.js features for XM.com's internal developer portal, including service catalog tools and AI-assisted metadata validation.",
-        "Create reusable software templates for provisioning, configuration and access management, contributing to automation estimated to save ~3,000 engineering hours per month.",
-        "Lead work on service catalog features and scorecards for an organization of 1,000+ developers.",
-        "Mentor new team members on the codebase and development tools."
+        "I build AI agents that help developers spot errors during reviews. I use the Azure AI SDK on the Node.js backend and React to show developers what needs attention.",
+        "With 1,000+ developers at XM.com, teams need a consistent way to check their work. I lead development of scorecards that show which engineering standards each service meets.",
+        "I help new engineers find their way around the codebase and work through design decisions with the team."
       ],
       "tech": [
         "TypeScript",
@@ -67,10 +67,9 @@
         "GitLab CI/CD"
       ],
       "resumeBullets": [
-        "Build Backstage plugins with React, TypeScript and Node.js, including AI-assisted validation of service catalog metadata.",
-        "Design reusable software templates that automate provisioning, configuration and access management, supporting automation estimated to save ~3,000 engineering hours per month.",
-        "Lead development of service catalog features and scorecards for an internal developer portal in an organization of 1,000+ developers.",
-        "Mentor new team members on the codebase and development tools."
+        "Build AI agents with the Azure AI SDK to flag errors during reviews. Connect the agents to React interfaces through Node.js services.",
+        "Lead development of Backstage scorecards that help teams check software against engineering standards in an organization of 1,000+ developers.",
+        "Mentor new engineers and guide frontend and backend design decisions."
       ]
     },
     {
@@ -79,7 +78,7 @@
       "period": "Oct 2023 - Mar 2024",
       "location": "Remote",
       "bullets": [
-        "Designed reusable Angular components for Trading.com's European and Australian expansion, keeping market-specific trading rules separate from shared UI code."
+        "Trading.com needed to support different rules in Europe and Australia. I designed the Angular components so each app could apply its own trading rules while sharing the same controls."
       ],
       "tech": [
         "Angular",
@@ -90,7 +89,7 @@
         "Internationalization (i18n)"
       ],
       "resumeBullets": [
-        "Designed reusable Angular components for Trading.com's expansion into European and Australian markets, separating market-specific trading rules from shared UI logic."
+        "Built reusable Angular UI kits for Trading.com’s expansion into Europe and Australia, keeping market-specific trading rules separate from shared UI code."
       ]
     },
     {
@@ -99,13 +98,11 @@
       "period": "Sep 2021 - Sep 2023",
       "location": "Budapest, Hungary (Hybrid)",
       "bullets": [
-        "Helped move 15+ wealth-management applications from desktop software to Angular web interfaces.",
-        "Built reusable, data-heavy Angular interfaces with AG Grid and real-time updates using RxJS."
+        "We kept the existing APIs so we could move 15+ desktop applications to the web in stages. I used RxJS to feed live financial data into reusable Angular grids for brokers."
       ],
       "tech": ["Angular", "AG Grid", "RxJS", "Jest"],
       "resumeBullets": [
-        "Contributed to modernizing 15+ wealth-management applications by rebuilding complex desktop functionality as Angular web interfaces.",
-        "Built reusable Angular solutions for wealth-management interfaces handling large amounts of financial data, including advanced AG Grid configurations and real-time updates with RxJS."
+        "Helped move 15+ wealth management applications from desktop to the web. Built Angular data grids that display live financial data using RxJS."
       ]
     },
     {
@@ -114,32 +111,30 @@
       "period": "May 2018 - Aug 2021",
       "location": "Budapest, Hungary (On-site)",
       "bullets": [
-        "Helped replace third-party email tooling with an internal web platform, reducing annual costs by ~$100K.",
-        "Built a gamified employee engagement dashboard with Vue.js and Node.js."
+        "I helped build an editor that let marketing teams design and style emails in-house, saving about $100,000 a year in software fees. I also built an employee engagement dashboard with Vue.js and Node.js."
       ],
       "tech": ["Vue.js", "Node.js", "Vuex", "MongoDB", "Amazon S3", "SharePoint APIs"],
       "resumeBullets": [
-        "Helped move email generation and styling to an internal web platform, reducing annual third-party tooling costs by ~$100K.",
-        "Built a gamified employee engagement dashboard with Vue.js and Node.js."
+        "Helped build an in-house web application for designing marketing emails, saving about $100,000 a year in third-party software costs."
       ]
     }
   ],
   "projects": [
     {
       "title": "Template Pulse",
-      "description": "I built this Backstage plugin to see which templates teams still use, which ones keep failing, and how long they take to run.",
-      "tech": ["React.js", "TypeScript", "Node.js", "Backstage.io", "SQLite", "REST APIs"],
+      "description": "I built this open-source Backstage plugin to help teams trace recurring template failures. The Node.js API controls who can see each run. SQL queries calculate success rates and run times across all matching runs.",
+      "tech": ["React.js", "TypeScript", "Node.js", "PostgreSQL", "SQLite", "REST APIs"],
       "links": {
         "live": "https://alibayramli.github.io/template-pulse-demo/",
         "github": "https://github.com/alibayramli/template-pulse",
         "writeUp": "blog/introducing-template-pulse/"
       },
       "caseStudy": [
-        "Built the React dashboard with filters for date, template, user and team.",
-        "Added backend permission checks so developers see their own runs and authorized users can view activity across the organization.",
-        "Added an optional database history module to include all stored template runs."
+        "Teams can filter the React dashboard by date, template, user or team, then open a failed run in Backstage to see where it stopped.",
+        "The API checks separate permissions for personal and organization-wide history.",
+        "The optional history module reads from PostgreSQL or SQLite without changing Backstage’s tables. It caches the matching run IDs so new runs don’t shift results between pages."
       ],
-      "resumeDescription": "Built a full-stack Backstage plugin with React, TypeScript and Node.js to track software template usage and run history, with searchable results and permission-based access. Designed it as an installable plugin that can be integrated into existing Backstage developer portals."
+      "resumeDescription": "Built an open-source React dashboard and Node.js API to track Backstage template failures. Added permission checks and wrote SQL queries to calculate success rates and 95th percentile run times in PostgreSQL and SQLite."
     }
   ]
 }

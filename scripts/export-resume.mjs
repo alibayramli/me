@@ -42,6 +42,8 @@ const defaultResumeSkillLines = skillCategories.map(
 
 const LAYOUT = {
   color: '111111',
+  accent: '2F5F82',
+  secondary: '414C56',
   fontFamily: 'Verdana, Arial, sans-serif',
   font: {
     ascii: 'Verdana',
@@ -54,9 +56,9 @@ const LAYOUT = {
     height: 16838,
     margins: {
       top: 490,
-      right: 259,
+      right: 490,
       bottom: 490,
-      left: 403,
+      left: 490,
       header: 0,
       footer: 0,
       gutter: 0,
@@ -64,38 +66,39 @@ const LAYOUT = {
   },
   sizes: {
     body: 22,
-    title: 30,
+    name: 40,
+    title: 25,
     contact: 20,
-    section: 26,
+    section: 24,
     company: 24,
     role: 22,
     date: 21,
-    tech: 21,
+    tech: 20,
   },
   line: {
     title: 240,
-    summary: 220,
+    summary: 240,
     section: 220,
-    body: 220,
+    body: 236,
     tech: 220,
     contact: 260,
   },
   spacing: {
-    titleAfter: 60,
+    titleAfter: 90,
     availabilityAfter: 60,
     contactAfter: 20,
     summaryBefore: 145,
     summaryAfter: 90,
     sectionBefore: 190,
-    sectionAfter: 50,
-    bulletAfter: 4,
+    sectionAfter: 80,
+    bulletAfter: 36,
     bulletBefore: 4,
-    techBefore: 12,
+    techBefore: 40,
     companyAfter: 20,
-    roleAfter: 10,
+    roleAfter: 35,
     entryAfter: 125,
     employerBefore: 240,
-    roleBefore: 140,
+    roleBefore: 180,
     projectBefore: 0,
     singleLineAfter: 30,
   },
@@ -134,8 +137,8 @@ const twipsToCss = (value) => pt(twipsToPt(value))
 const PDF_LAYOUT = {
   lineHeight: {
     title: '1.02',
-    body: '1.03',
-    summary: '1.04',
+    body: '1.14',
+    summary: '1.16',
     section: '1.02',
     tech: '1.03',
     contact: '1.18',
@@ -144,10 +147,10 @@ const PDF_LAYOUT = {
     summaryBefore: 170,
     summaryAfter: 120,
     sectionBefore: 250,
-    sectionAfter: 70,
+    sectionAfter: 100,
     bulletBefore: 8,
-    bulletAfter: 10,
-    techBefore: 16,
+    bulletAfter: 36,
+    techBefore: 40,
     companyAfter: 4,
     roleAfter: 2,
     entryAfter: 140,
@@ -305,6 +308,7 @@ const createSectionTitle = (value) =>
     children: [
       makeRun(value, {
         bold: true,
+        color: LAYOUT.accent,
         size: LAYOUT.sizes.section,
         allCaps: true,
         characterSpacing: 6,
@@ -337,7 +341,7 @@ const createExperienceNodes = (experience, index) => {
           bold: true,
           size: LAYOUT.sizes.role,
         }),
-        makeRun(`\t${experience.period}`, { size: LAYOUT.sizes.date }),
+        makeRun(`\t${experience.period}`, { size: LAYOUT.sizes.date, color: LAYOUT.secondary }),
       ],
       indent: { left: LAYOUT.experience.inset },
       tabStops: [
@@ -369,9 +373,11 @@ const createExperienceNodes = (experience, index) => {
       children: [
         makeRun('Technologies:', {
           bold: true,
+          color: LAYOUT.secondary,
           size: LAYOUT.sizes.tech,
         }),
         makeRun(` ${experience.tech.join(', ')}`, {
+          color: LAYOUT.secondary,
           size: LAYOUT.sizes.tech,
         }),
       ],
@@ -486,6 +492,11 @@ const renderPdfHtml = () => {
       }
 
       h1 {
+        margin: 0;
+        font-size: ${halfPointsToCss(LAYOUT.sizes.name)};
+      }
+
+      .headline {
         margin: 0 0 ${twipsToCss(LAYOUT.spacing.titleAfter)};
         font-size: ${halfPointsToCss(LAYOUT.sizes.title)};
         line-height: ${PDF_LAYOUT.lineHeight.title};
@@ -513,6 +524,16 @@ const renderPdfHtml = () => {
       .summary {
         margin: ${twipsToCss(PDF_LAYOUT.spacing.summaryBefore)} 0 ${twipsToCss(PDF_LAYOUT.spacing.summaryAfter)};
         line-height: ${PDF_LAYOUT.lineHeight.summary};
+      }
+
+      .headline,
+      .section-title {
+        color: #${LAYOUT.accent};
+      }
+
+      .date,
+      .tech {
+        color: #${LAYOUT.secondary};
       }
 
       .section-title {
@@ -615,16 +636,17 @@ const renderPdfHtml = () => {
   </head>
   <body>
     <main class="resume">
-      <h1>${text(profile.name)}, ${text(profile.title)}</h1>
+      <h1>${text(profile.name)}</h1>
+      <p class="headline">${text(profile.title)}</p>
       ${renderContactGrid()}
 
       <p class="summary">${text(profile.summary)}</p>
 
-      <p class="section-title">SKILLS</p>
-      ${renderBullets(profile.resumeSkillLines)}
-
       <p class="section-title">WORK EXPERIENCE</p>
       ${experiences.map(renderExperience).join('')}
+
+      <p class="section-title">SKILLS</p>
+      ${renderBullets(profile.resumeSkillLines)}
 
       <p class="section-title">PERSONAL PROJECTS</p>
       ${selectedProjects.map(renderProject).join('')}
@@ -659,11 +681,17 @@ const createDocxDocument = () =>
         },
         children: [
           makeParagraph({
+            spacing: { after: 0, line: LAYOUT.line.title },
+            keepNext: true,
+            children: [makeRun(profile.name, { bold: true, size: LAYOUT.sizes.name })],
+          }),
+          makeParagraph({
             spacing: { after: LAYOUT.spacing.titleAfter, line: LAYOUT.line.title },
             keepNext: true,
             children: [
-              makeRun(`${profile.name}, ${profile.title}`, {
+              makeRun(profile.title, {
                 bold: true,
+                color: LAYOUT.accent,
                 size: LAYOUT.sizes.title,
               }),
             ],
@@ -677,10 +705,10 @@ const createDocxDocument = () =>
               line: LAYOUT.line.summary,
             },
           }),
-          createSectionTitle('SKILLS'),
-          ...createBullets(profile.resumeSkillLines),
           createSectionTitle('WORK EXPERIENCE'),
           ...experiences.flatMap(createExperienceNodes),
+          createSectionTitle('SKILLS'),
+          ...createBullets(profile.resumeSkillLines),
           createSectionTitle('PERSONAL PROJECTS'),
           ...selectedProjects.flatMap(createProjectNodes),
           createSectionTitle('LANGUAGES'),

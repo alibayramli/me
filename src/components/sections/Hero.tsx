@@ -17,8 +17,8 @@ const Hero = () => {
           ))}
         </ul>
         <div className="portfolio-hero-links">
-          <a className="portfolio-button" href="#projects">
-            View work
+          <a className="portfolio-button" href="#experience">
+            View experience
             <ArrowDown size={17} aria-hidden="true" />
           </a>
           <div className="portfolio-socials">

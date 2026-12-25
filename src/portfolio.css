@@ -162,7 +162,7 @@
   height: 0.95rem;
   margin-left: 0.22rem;
   border-inline: 0.3rem solid var(--portfolio-mark);
-  transform: skewX(calc(-1 * var(--portfolio-slant)));
+  transform: skewX(calc(-1 * var(--portfolio-slant))) scale(0.85);
 }
 
 .portfolio-hero h1 {
@@ -514,6 +514,30 @@
   margin-top: 0.55rem;
   color: var(--portfolio-secondary);
   line-height: 1.6;
+}
+
+ul.portfolio-role-summary {
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.portfolio-role-summary li::marker {
+  color: var(--portfolio-mark);
+}
+
+.portfolio-role-summary li + li {
+  margin-top: 0.45rem;
+}
+
+.portfolio-role-stack {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.55em;
+  margin-top: 0.8rem;
+}
+
+.portfolio-role-stack li:not(:last-child)::after {
+  content: ',';
 }
 
 .portfolio-post {

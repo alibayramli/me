@@ -20,8 +20,8 @@ function App({ posts }: AppProps) {
       <Navigation page="home" />
       <main id="main-content" className="portfolio-frame" tabIndex={-1}>
         <Hero />
-        <Projects />
         <Experience />
+        <Projects />
         <Blog posts={posts} />
         <Contact />
       </main>
