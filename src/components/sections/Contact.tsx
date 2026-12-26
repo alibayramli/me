@@ -19,6 +19,10 @@ const Contact = () => (
         Connect on LinkedIn
       </a>
       <div className="portfolio-socials">
+        <a href={`mailto:${SITE_PROFILE.email}`}>Email</a>
+        <span aria-hidden="true" className="max-[22rem]:hidden">
+          ·
+        </span>
         <a
           href={SITE_PROFILE.github}
           target="_blank"

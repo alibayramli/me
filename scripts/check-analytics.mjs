@@ -258,26 +258,19 @@ if (!homeHtml.includes('data-umami-event-placement="home-blog-header"')) {
   fail('homepage is missing the blog index placement')
 }
 
-const downloadAnchors = homeHtml.match(/<a\b[^>]*\bdownload(?:="[^"]*")?[^>]*>/g) ?? []
-const resumeAnchors = downloadAnchors.filter((anchor) =>
+const resumeAnchors = (homeHtml.match(/<a\b[^>]*>/g) ?? []).filter((anchor) =>
   anchor.includes('href="/me/resume/Ali_Bayramli_Resume.pdf"'),
 )
 
-if (resumeAnchors.length !== 2) {
-  fail(`homepage must contain two native resume download links; found ${resumeAnchors.length}`)
-}
-
-for (const resumeAnchor of resumeAnchors) {
-  if (resumeAnchor.includes('data-umami-event')) {
-    fail('resume download must use programmatic tracking to preserve native download behavior')
-  }
+if (resumeAnchors.length !== 1 || /\bdownload\b/.test(resumeAnchors[0])) {
+  fail('homepage must contain one resume link without a forced download')
 }
 
 const compiledStringDelimiter = '[`\'"]'
 const resumeCalls = [
   ...javascriptOutput.matchAll(
     new RegExp(
-      `${compiledStringDelimiter}resume-download${compiledStringDelimiter}\\s*,\\s*\\{([^}]*)\\}`,
+      `${compiledStringDelimiter}resume-open${compiledStringDelimiter}\\s*,\\s*\\{([^}]*)\\}`,
       'g',
     ),
   ),
@@ -291,17 +284,15 @@ const formatPattern = new RegExp(
   `\\bformat\\s*:\\s*${compiledStringDelimiter}pdf${compiledStringDelimiter}`,
 )
 
-for (const placement of ['navigation-desktop', 'navigation-mobile']) {
-  const placementPattern = new RegExp(
-    `\\bplacement\\s*:\\s*${compiledStringDelimiter}${placement}${compiledStringDelimiter}`,
-  )
-  const hasCompletePayload = resumeCalls.some(
-    ([, payload]) => formatPattern.test(payload) && placementPattern.test(payload),
-  )
+const placementPattern = new RegExp(
+  `\\bplacement\\s*:\\s*${compiledStringDelimiter}navigation${compiledStringDelimiter}`,
+)
+const hasCompletePayload = resumeCalls.some(
+  ([, payload]) => formatPattern.test(payload) && placementPattern.test(payload),
+)
 
-  if (!hasCompletePayload) {
-    fail(`resume tracking is missing its complete ${placement} payload`)
-  }
+if (!hasCompletePayload) {
+  fail('resume tracking is missing its complete navigation payload')
 }
 
 const errorFallbackPattern = new RegExp(
@@ -313,5 +304,5 @@ if (!errorFallbackPattern.test(javascriptOutput)) {
 }
 
 console.log(
-  `Analytics check passed for ${htmlFiles.length} pages, ${Object.keys(declarativeEventSchemas).length + 2} events, and ${requiredDeclarativePlacements.length + 3} placements.`,
+  `Analytics check passed for ${htmlFiles.length} pages, ${Object.keys(declarativeEventSchemas).length + 2} events, and ${requiredDeclarativePlacements.length + 2} placements.`,
 )

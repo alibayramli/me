@@ -1,5 +1,5 @@
 ﻿import { useSyncExternalStore } from 'react'
-import { Download, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { NAV_ITEMS, SITE_PROFILE, withBasePath } from '@/lib/portfolio-data'
 
@@ -62,37 +62,23 @@ const Navigation = ({ page }: NavigationProps) => {
               {label}
             </a>
           ))}
+          <a
+            href={SITE_PROFILE.resumePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Resume (PDF, opens in a new tab)"
+            onClick={() =>
+              trackAnalyticsEvent('resume-open', {
+                format: 'pdf',
+                placement: 'navigation',
+              })
+            }
+          >
+            Resume
+          </a>
         </nav>
 
         <div className="site-actions">
-          <a
-            className="site-resume site-resume-desktop"
-            href={SITE_PROFILE.resumePdfUrl}
-            download
-            onClick={() =>
-              trackAnalyticsEvent('resume-download', {
-                format: 'pdf',
-                placement: 'navigation-desktop',
-              })
-            }
-          >
-            <Download size={16} aria-hidden="true" />
-            Resume
-          </a>
-          <a
-            className="site-resume site-resume-mobile"
-            href={SITE_PROFILE.resumePdfUrl}
-            download
-            onClick={() =>
-              trackAnalyticsEvent('resume-download', {
-                format: 'pdf',
-                placement: 'navigation-mobile',
-              })
-            }
-          >
-            <Download size={16} aria-hidden="true" />
-            Resume
-          </a>
           <button
             type="button"
             className="site-theme"

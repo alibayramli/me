@@ -15,6 +15,7 @@ type SiteProfile = {
   primaryTechnologies: string[]
   contactHeadline: string
   location: string
+  email: string
   linkedin: string
   github: string
   siteUrl: string
@@ -52,6 +53,7 @@ export const SITE_PROFILE: SiteProfile = {
   primaryTechnologies: profile.primaryTechnologies,
   contactHeadline: profile.contactHeadline,
   location: profile.location,
+  email: profile.email,
   linkedin: profile.linkedin,
   github: profile.github,
   siteUrl: profile.siteUrl,

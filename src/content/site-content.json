@@ -3,7 +3,7 @@
     "name": "Ali Bayramli",
     "title": "Senior Full-Stack Engineer",
     "summary": "I’ve spent around 9 years building software, from trading platforms to AI agents that help developers catch errors.",
-    "resumeSummary": "I have around 9 years of experience in fintech and enterprise software, working mainly with Angular, React, Node.js and Python. I’ve built trading interfaces and AI tools that flag coding errors. At XM, I mentor engineers and help teams automate the setup of new services.",
+    "resumeSummary": "I have nearly nine years of experience in fintech and enterprise software, working mainly with Angular, React, Node.js and Python. I’ve built trading interfaces and AI tools for code reviews. At XM, I guide technical decisions across frontend and backend development, mentor engineers and help teams automate repetitive work.",
     "focusAreas": ["Trading", "Enterprise Software", "Developer Experience"],
     "ogTechnologies": ["React", "Angular", "Node.js", "Python"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js", "Python"],
@@ -77,7 +77,7 @@
     },
     {
       "company": "XM.com",
-      "role": "Frontend Developer",
+      "role": "Angular Developer",
       "period": "Oct 2023 - Mar 2024",
       "location": "Remote",
       "bullets": [
@@ -92,12 +92,12 @@
         "Internationalization (i18n)"
       ],
       "resumeBullets": [
-        "Built reusable Angular UI kits for Trading.com’s expansion into Europe and Australia, keeping market-specific trading rules separate from shared UI code."
+        "Designed shared Angular components for Trading.com’s expansion into Europe and Australia. Built dynamic forms that showed customers the fields relevant to their region."
       ]
     },
     {
       "company": "Morgan Stanley",
-      "role": "Angular Developer",
+      "role": "Frontend Developer",
       "period": "Sep 2021 - Sep 2023",
       "location": "Budapest, Hungary (Hybrid)",
       "bullets": [
