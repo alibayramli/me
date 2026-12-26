@@ -69,8 +69,8 @@
         "PostgreSQL"
       ],
       "resumeBullets": [
-        "Develop golden paths in Backstage for an organization of 1,000+ developers. Build reusable templates that configure new services and set access permissions.",
         "Build AI agents with Node.js and the Azure AI SDK to flag errors during code reviews. Use structured outputs to format responses and show findings in React.",
+        "Develop golden paths in Backstage for an organization of 1,000+ developers. Build reusable templates that configure new services and set access permissions.",
         "Lead development of scorecards that show which standards each service meets.",
         "Mentor new engineers and guide frontend and backend design decisions."
       ]
