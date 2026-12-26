@@ -2,8 +2,8 @@
   "profile": {
     "name": "Ali Bayramli",
     "title": "Senior Full-Stack Engineer",
-    "summary": "I’ve spent around 9 years building software, from trading platforms to AI agents that help developers catch errors.",
-    "resumeSummary": "I have nearly nine years of experience in fintech and enterprise software, working mainly with Angular, React, Node.js and Python. I’ve built trading interfaces and AI tools for code reviews. At XM, I guide technical decisions across frontend and backend development, mentor engineers and help teams automate repetitive work.",
+    "summary": "I’ve built trading interfaces and now build tools at XM that help developers set up services and catch issues during code reviews.",
+    "resumeSummary": "I have nearly nine years of experience in fintech and enterprise software, working mainly with Angular, React, Node.js and Python. I’ve built trading interfaces and AI tools for code reviews.\nAt XM, I guide frontend and backend design decisions and mentor engineers.",
     "focusAreas": ["Trading", "Enterprise Software", "Developer Experience"],
     "ogTechnologies": ["React", "Angular", "Node.js", "Python"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js", "Python"],

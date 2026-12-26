@@ -527,6 +527,7 @@ const renderPdfHtml = () => {
       .summary {
         margin: ${twipsToCss(PDF_LAYOUT.spacing.summaryBefore)} 0 ${twipsToCss(PDF_LAYOUT.spacing.summaryAfter)};
         line-height: ${PDF_LAYOUT.lineHeight.summary};
+        white-space: pre-line;
       }
 
       .headline,
@@ -702,7 +703,9 @@ const createDocxDocument = () =>
           }),
           ...createContactParagraphs(),
           makeParagraph({
-            text: profile.summary,
+            children: profile.summary
+              .split(/\r?\n/)
+              .map((line, index) => makeRun(line, { break: index > 0 ? 1 : 0 })),
             spacing: {
               before: LAYOUT.spacing.summaryBefore,
               after: LAYOUT.spacing.summaryAfter,
