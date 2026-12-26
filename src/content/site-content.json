@@ -8,6 +8,7 @@
     "ogTechnologies": ["React", "Angular", "Node.js", "Python"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js", "Python"],
     "availability": "Open to remote B2B contracts and on-site roles",
+    "blogIntro": "I write about the problems I encounter and the decisions I make while building software.",
     "contactHeadline": "I'm available for in-office and remote B2B roles.",
     "location": "Azerbaijan (UTC+4)",
     "phone": "+994773183356",
