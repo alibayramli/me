@@ -92,6 +92,7 @@
 .site-theme,
 .site-new-year {
   display: inline-flex;
+  width: 2.5rem;
   min-height: 2.5rem;
   align-items: center;
   justify-content: center;
@@ -100,19 +101,10 @@
   cursor: pointer;
 }
 
-.site-theme {
-  width: 2.5rem;
-}
-
 .site-new-year {
-  gap: 0.4rem;
-  padding-inline: 0.65rem;
   border-color: color-mix(in srgb, var(--new-year-gold) 35%, var(--portfolio-rule));
   color: var(--new-year-gold);
   background: color-mix(in srgb, var(--new-year-gold) 6%, hsl(var(--background)));
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 .site-new-year:hover {
@@ -128,7 +120,7 @@
   place-items: center;
   overflow: hidden;
   pointer-events: none;
-  animation: new-year-show 4400ms linear both;
+  animation: new-year-show linear both;
 }
 
 .site-new-year-greeting {
@@ -143,6 +135,16 @@
   background: hsl(var(--background));
   box-shadow: 0 0.9rem 3rem hsl(var(--charcoal) / 0.2);
   animation: new-year-greeting 550ms ease-out 600ms both;
+}
+
+.site-new-year-greeting::before {
+  content: '';
+  width: 1rem;
+  height: 0.65rem;
+  margin-bottom: 0.4rem;
+  border-inline: 0.35rem solid var(--new-year-gold);
+  border-left-color: var(--new-year-blue);
+  transform: skewX(calc(-1 * var(--portfolio-slant)));
 }
 
 .site-new-year-greeting > span {
@@ -278,6 +280,12 @@
   transform: rotate(45deg);
 }
 
+.site-new-year-firework:nth-child(n + 5) > span:nth-child(even) {
+  --spark-distance: calc(var(--burst-radius) * 1.15);
+  left: -4px;
+  width: 8px;
+}
+
 @keyframes new-year-show {
   from,
   88% {
@@ -351,10 +359,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-new-year-show {
-    animation-timing-function: step-end;
-  }
-
+  .site-new-year-show,
   .site-new-year-greeting {
     animation: none;
   }
