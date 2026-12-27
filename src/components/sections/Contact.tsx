@@ -6,7 +6,7 @@ const Contact = () => (
       <h2 id="contact-title">Get in touch</h2>
       <p>{SITE_PROFILE.contactHeadline}</p>
     </div>
-    <div>
+    <div className="portfolio-contact-links">
       <a
         className="portfolio-contact-primary"
         href={SITE_PROFILE.linkedin}

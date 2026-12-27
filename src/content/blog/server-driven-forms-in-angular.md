@@ -151,4 +151,4 @@ Adding Region C takes one line of server configuration because Angular already k
 
 ## Conclusion
 
-When questions vary by market, product, or account type, I’d use the same server rules to choose the fields and validate the answers on Save.
+One Angular form can serve many markets and account types. With field types Angular already supports, you can change which questions users see and which answers are required in one place, without a frontend release.

@@ -704,7 +704,7 @@ ul.portfolio-role-summary {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   align-items: center;
-  gap: 1.5rem 2rem;
+  gap: 1rem 2rem;
   padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: var(--radius);
   background:
@@ -720,9 +720,19 @@ ul.portfolio-role-summary {
   color: hsl(var(--paper));
 }
 
+.portfolio-contact p {
+  text-wrap: balance;
+}
+
+.portfolio-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
 .portfolio-contact-primary {
-  display: inline-block;
-  font-size: clamp(1.15rem, 2.65vw, 2.5rem);
+  font-size: clamp(1.0625rem, 1.75vw, 1.375rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -733,8 +743,13 @@ ul.portfolio-role-summary {
 }
 
 .portfolio-contact .portfolio-socials {
-  margin-top: 1rem;
   column-gap: 0.625rem;
+}
+
+.portfolio-contact-links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
 }
 
 .portfolio-contact .portfolio-socials a {

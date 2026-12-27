@@ -136,17 +136,17 @@ const structuredData = {
         </figure>
       ) : null}
 
-      <footer class="mt-16 rounded-lg border bg-card p-7">
+      <footer class="mt-16 rounded-lg border bg-card p-5 sm:p-7">
         <h2 class="text-xl font-bold">Continue the conversation</h2>
         <p class="mt-2 leading-7 text-muted-foreground">
           If you’ve worked on a similar problem, I’d be glad to hear how you approached it.
         </p>
-        <div class="mt-5 flex flex-wrap gap-4">
+        <div class="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-3 sm:flex sm:flex-wrap">
           <a
             href={SITE_PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex rounded-lg bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-transparent bg-foreground px-3 py-2.5 text-center text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground sm:px-5"
             data-umami-event="profile-link-click"
             data-umami-event-platform="linkedin"
             data-umami-event-placement="article-footer"
@@ -155,7 +155,7 @@ const structuredData = {
           </a>
           <a
             href={withBasePath('blog/')}
-            class="inline-flex rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm font-semibold transition-colors hover:bg-accent sm:px-5"
             data-umami-event="blog-index-open"
             data-umami-event-placement="article-footer"
           >

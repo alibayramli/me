@@ -47,16 +47,6 @@ const BlogPostCard = ({
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col items-start">
-        {showDraft && (
-          <span className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-            Draft
-          </span>
-        )}
-        {placement === 'tag-index' && !featured && post.tags.length > 0 && (
-          <div className="mb-5">
-            <PostTopics tags={post.tags} />
-          </div>
-        )}
         <h2 className={cn('text-2xl font-bold leading-snug', featured && 'md:text-3xl')}>
           <a
             href={post.url}
@@ -74,6 +64,11 @@ const BlogPostCard = ({
         >
           {post.description}
         </p>
+        {placement === 'tag-index' && !featured && post.tags.length > 0 && (
+          <div className="mt-4">
+            <PostTopics tags={post.tags} />
+          </div>
+        )}
         <div className="mt-auto pt-6">
           <a
             href={post.url}
@@ -111,6 +106,14 @@ const BlogPostCard = ({
             {post.readingMinutes} min read
           </dd>
         </div>
+        {showDraft && (
+          <div className="self-start">
+            <dt className="sr-only">Status</dt>
+            <dd className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              Draft
+            </dd>
+          </div>
+        )}
         {featured && post.tags.length > 0 && (
           <div className="col-span-2">
             <dt className="mb-2 text-xs font-medium">Topics</dt>
