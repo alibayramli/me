@@ -78,7 +78,11 @@ const Navigation = ({ page }: NavigationProps) => {
 
         <nav className="site-navigation" aria-label="Main navigation">
           {navItems.map(({ label, href }) => (
-            <a key={href} href={href.startsWith('#') ? href : withBasePath(href)}>
+            <a
+              key={href}
+              href={href.startsWith('#') ? href : withBasePath(href)}
+              data-astro-prefetch={href === (home ? 'blog/' : '') ? 'load' : undefined}
+            >
               {label}
             </a>
           ))}

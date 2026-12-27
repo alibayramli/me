@@ -9,6 +9,7 @@ export default defineConfig({
   site: 'https://alibayramli.github.io',
   base: BASE_PATH,
   trailingSlash: 'always',
+  prefetch: true,
   build: {
     format: 'directory',
   },

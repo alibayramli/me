@@ -3,6 +3,7 @@ import PortfolioApp from '@/components/PortfolioApp'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { getBlogPosts, toPostSummary } from '@/lib/blog'
 import { SITE_PROFILE } from '@/lib/portfolio-data'
+import '@/page-transitions.css'
 
 const latestPosts = (await getBlogPosts({ includeDrafts: false })).slice(0, 1).map(toPostSummary)
 const title = `${SITE_PROFILE.name} | ${SITE_PROFILE.title}`
