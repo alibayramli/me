@@ -18,7 +18,7 @@ const Hero = () => {
         </ul>
         <div className="portfolio-hero-links">
           <a className="portfolio-button" href="#projects">
-            Template Pulse
+            Check out my plugin
             <ArrowDown size={17} aria-hidden="true" />
           </a>
           <div className="portfolio-socials">
