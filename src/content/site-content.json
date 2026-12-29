@@ -2,8 +2,8 @@
   "profile": {
     "name": "Ali Bayramli",
     "title": "Senior Full-Stack Engineer",
-    "summary": "I’ve built trading interfaces and now build tools at XM that help developers set up services and catch issues during code reviews.",
-    "resumeSummary": "I have nearly nine years of experience in fintech and enterprise software, working mainly with Angular, React, Node.js and Python. I’ve built trading interfaces and AI tools for code reviews.\nAt XM, I guide frontend and backend design decisions and mentor engineers.",
+    "summary": "I have nearly nine years of experience in fintech and enterprise software. I’ve built web UIs for trading platforms and now develop AI agents that automate software quality checks.",
+    "resumeSummary": "I have nearly nine years of experience in fintech and enterprise software, working mainly with Angular, React, Node.js and Python. I now build AI agents that automate software quality checks.\nI also guide my team’s decisions on frontend and backend architecture.",
     "focusAreas": ["Trading", "Enterprise Software", "Developer Experience"],
     "ogTechnologies": ["React", "Angular", "Node.js", "Python"],
     "primaryTechnologies": ["Angular", "React", "TypeScript", "Node.js", "Python"],
@@ -44,7 +44,7 @@
     },
     {
       "title": "Developer tools",
-      "skills": ["Azure AI SDK", "GitLab CI/CD", "Backstage", "Jest"]
+      "skills": ["AI SDKs", "GitLab CI/CD", "Backstage.io", "GitHub Copilot"]
     }
   ],
   "experiences": [
@@ -54,9 +54,9 @@
       "period": "Mar 2024 - Present",
       "location": "Remote",
       "bullets": [
-        "With 1,000+ developers at XM, teams need a consistent way to set up new services. I build golden paths in Backstage using templates that automate configuration and access permissions.",
         "I build AI agents with Node.js and the Azure AI SDK to help developers spot errors during code reviews. I use structured outputs to keep responses in a consistent format and React to show developers what needs attention.",
-        "I also lead development of Backstage scorecards that show teams which engineering standards each service meets.",
+        "I enforced shared rate limits in a Python gateway to protect AI endpoints and control costs.",
+        "With 1,000+ developers at XM, teams need a consistent way to set up new services. I build golden paths in Backstage using templates that automate configuration and access permissions.",
         "I help new engineers find their way around the codebase and work through design decisions with the team."
       ],
       "tech": [
@@ -71,9 +71,9 @@
       ],
       "resumeBullets": [
         "Build AI agents with Node.js and the Azure AI SDK to flag errors during code reviews. Use structured outputs to format responses and show findings in React.",
+        "Enforced shared rate limits in a Python gateway to protect AI endpoints and control costs.",
         "Develop golden paths in Backstage for an organization of 1,000+ developers. Build reusable templates that configure new services and set access permissions.",
-        "Lead development of scorecards that show which standards each service meets.",
-        "Mentor new engineers and guide frontend and backend design decisions."
+        "Onboard new engineers, mentor teammates and guide system design decisions."
       ]
     },
     {
@@ -93,7 +93,7 @@
         "Internationalization (i18n)"
       ],
       "resumeBullets": [
-        "Designed shared Angular components for Trading.com’s expansion into Europe and Australia. Built dynamic forms that showed customers the fields relevant to their region."
+        "Built server-driven forms for Trading.com using shared Angular components. Teams could change which fields appeared in each region without a frontend release."
       ]
     },
     {
@@ -126,7 +126,7 @@
   "projects": [
     {
       "title": "Template Pulse",
-      "description": "I built this open-source Backstage plugin to help teams trace recurring template failures. The Node.js API controls who can see each run. SQL queries calculate success rates and run times across all matching runs.",
+      "description": "I built this open-source Backstage plugin to show teams how long it takes to set up a service and how often setup fails. They can compare failed attempts to see if they stopped at the same step.",
       "tech": ["React.js", "TypeScript", "Node.js", "PostgreSQL", "SQLite", "REST APIs"],
       "links": {
         "live": "https://alibayramli.github.io/template-pulse-demo/",
@@ -134,9 +134,10 @@
         "writeUp": "blog/introducing-template-pulse/"
       },
       "caseStudy": [
-        "Teams can filter the React dashboard by date, template, user or team, then open a failed run in Backstage to see where it stopped.",
-        "The API checks separate permissions for personal and organization-wide history.",
-        "The optional history module reads from PostgreSQL or SQLite without changing Backstage’s tables. It caches the matching run IDs so new runs don’t shift results between pages."
+        "The React dashboard lets teams filter runs by date, template, user or team and open individual runs in Backstage.",
+        "The Node.js API checks separate permissions for personal and organization-wide history.",
+        "SQL queries calculate success rates and run times across all matching runs.",
+        "The optional history module reads from PostgreSQL or SQLite without changing Backstage’s tables. It caches matching run IDs so results stay on the same pages."
       ],
       "resumeDescription": "Built an open-source dashboard for Backstage that shows how long software setup takes and how often it fails. Teams can review failed attempts to see which step went wrong."
     }
