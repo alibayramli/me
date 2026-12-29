@@ -21,7 +21,7 @@
     "analytics:check": "node scripts/check-analytics.mjs",
     "og:generate": "node scripts/generate-og-card.mjs",
     "preview": "astro preview",
-    "resume": "node scripts/export-resume.mjs --output-dir public/resume",
+    "resume": "node scripts/export-resume.mjs",
     "prepare": "husky",
     "precommit:staged": "lint-staged",
     "check": "npm run format:check && npm run lint && npm run build && npm run analytics:check"
@@ -35,8 +35,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.57.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

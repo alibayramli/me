@@ -8,7 +8,6 @@ export default {
     extend: {
       colors: {
         border: 'hsl(var(--border))',
-        ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {
@@ -19,10 +18,7 @@ export default {
           DEFAULT: 'hsl(var(--muted))',
           foreground: 'hsl(var(--muted-foreground))',
         },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
+        accent: 'hsl(var(--accent))',
         card: 'hsl(var(--card))',
       },
       borderRadius: {

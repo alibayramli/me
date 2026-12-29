@@ -1,8 +1,8 @@
+import { clsx } from 'clsx'
 import { ArrowRight, Clock3 } from 'lucide-react'
 import { formatBlogDate, slugifyTag } from '@/lib/blog-format'
 import type { BlogPostSummary } from '@/lib/blog-types'
 import { withBasePath } from '@/lib/portfolio-data'
-import { cn } from '@/lib/utils'
 
 type BlogPostCardProps = {
   post: BlogPostSummary
@@ -40,14 +40,14 @@ const BlogPostCard = ({
 
   return (
     <article
-      className={cn(
+      className={clsx(
         'flex h-full flex-col rounded-lg border bg-card p-6 transition-colors hover:border-primary/40',
         featured &&
           'md:grid md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8 md:p-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12 lg:p-10',
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col items-start">
-        <h2 className={cn('text-2xl font-bold leading-snug', featured && 'md:text-3xl')}>
+        <h2 className={clsx('text-2xl font-bold leading-snug', featured && 'md:text-3xl')}>
           <a
             href={post.url}
             className="rounded-sm transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -57,7 +57,7 @@ const BlogPostCard = ({
           </a>
         </h2>
         <p
-          className={cn(
+          className={clsx(
             'mt-4 text-sm leading-7 text-muted-foreground',
             featured && 'max-w-2xl md:text-base',
           )}
@@ -85,10 +85,11 @@ const BlogPostCard = ({
       </div>
 
       <dl
-        className={cn(
-          'mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-border/70 pt-5 text-sm text-muted-foreground',
-          featured &&
-            'mt-8 grid grid-cols-2 gap-5 pt-6 md:mt-0 md:flex md:flex-col md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:pl-12',
+        className={clsx(
+          'flex-wrap border-t border-border/70 text-sm text-muted-foreground',
+          featured
+            ? 'mt-8 grid grid-cols-2 gap-5 pt-6 md:mt-0 md:flex md:flex-col md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:pl-12'
+            : 'mt-6 flex gap-x-5 gap-y-3 pt-5',
         )}
       >
         <div>
@@ -100,7 +101,10 @@ const BlogPostCard = ({
         <div>
           <dt className={featured ? 'mb-2 text-xs font-medium' : 'sr-only'}>Reading time</dt>
           <dd
-            className={cn('flex items-center gap-2', featured && 'font-medium text-foreground/90')}
+            className={clsx(
+              'flex items-center gap-2',
+              featured && 'font-medium text-foreground/90',
+            )}
           >
             <Clock3 className="h-4 w-4 text-primary/80" aria-hidden="true" />
             {post.readingMinutes} min read

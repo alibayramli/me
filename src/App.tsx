@@ -8,10 +8,10 @@ import Blog from '@/components/sections/Blog'
 import type { BlogPostSummary } from '@/lib/blog-types'
 
 type AppProps = {
-  posts: BlogPostSummary[]
+  latestPost: BlogPostSummary | null
 }
 
-function App({ posts }: AppProps) {
+function App({ latestPost }: AppProps) {
   return (
     <div className="portfolio">
       <a href="#main-content" className="site-skip-link">
@@ -22,7 +22,7 @@ function App({ posts }: AppProps) {
         <Hero />
         <Experience />
         <Projects />
-        <Blog posts={posts} />
+        {latestPost && <Blog post={latestPost} />}
         <Contact />
       </main>
       <Footer />

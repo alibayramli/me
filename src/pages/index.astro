@@ -5,11 +5,11 @@ import { getBlogPosts, toPostSummary } from '@/lib/blog'
 import { SITE_PROFILE } from '@/lib/portfolio-data'
 import '@/page-transitions.css'
 
-const latestPosts = (await getBlogPosts({ includeDrafts: false })).slice(0, 1).map(toPostSummary)
+const [latestPost] = await getBlogPosts({ includeDrafts: false })
 const title = `${SITE_PROFILE.name} | ${SITE_PROFILE.title}`
 const description = `${SITE_PROFILE.name}: ${SITE_PROFILE.summary}`
 ---
 
 <BaseLayout title={title} description={description} preloadProfileImage>
-  <PortfolioApp client:load posts={latestPosts} />
+  <PortfolioApp client:load latestPost={latestPost ? toPostSummary(latestPost) : null} />
 </BaseLayout>

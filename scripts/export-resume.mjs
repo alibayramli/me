@@ -206,13 +206,8 @@ const makeLink = (label, url, overrides = {}) =>
   new ExternalHyperlink({
     link: url,
     children: [
-      new TextRun({
-        text: label,
-        color: LAYOUT.color,
-        font: LAYOUT.font,
-        size: LAYOUT.sizes.body,
+      makeRun(label, {
         underline: { color: LAYOUT.color },
-        noProof: true,
         ...overrides,
       }),
     ],
@@ -221,7 +216,6 @@ const makeLink = (label, url, overrides = {}) =>
 const makeParagraph = ({
   children,
   text: value,
-  alignment,
   spacing,
   run,
   bullet,
@@ -230,7 +224,6 @@ const makeParagraph = ({
   tabStops,
 }) =>
   new Paragraph({
-    alignment,
     spacing,
     run: {
       font: LAYOUT.font,
@@ -265,17 +258,9 @@ const createContactParagraphs = () => {
         ],
         children: cells.flatMap((cell, index) => [
           ...(index > 0 ? [makeRun('\t', { size: LAYOUT.sizes.contact })] : []),
-          ...(cell.label
-            ? [
-                makeRun(`${cell.label}:`, { size: LAYOUT.sizes.contact }),
-                makeRun(' ', { size: LAYOUT.sizes.contact }),
-              ]
-            : []),
-          cell.href
-            ? makeLink(cell.text, cell.href, {
-                size: LAYOUT.sizes.contact,
-              })
-            : makeRun(cell.text, { size: LAYOUT.sizes.contact }),
+          makeRun(`${cell.label}:`, { size: LAYOUT.sizes.contact }),
+          makeRun(' ', { size: LAYOUT.sizes.contact }),
+          makeLink(cell.text, cell.href, { size: LAYOUT.sizes.contact }),
         ]),
       }),
     ),
@@ -432,7 +417,7 @@ const renderPdfHtml = () => {
       ${cells
         .map(
           (cell) => `
-        <div>${cell.label ? `<span class="contact-label">${text(cell.label)}:</span> ` : ''}${cell.href ? inlineLink(cell.href, cell.text) : text(cell.text)}</div>`,
+        <div><span class="contact-label">${text(cell.label)}:</span> ${inlineLink(cell.href, cell.text)}</div>`,
         )
         .join('')}
     </div>`,
@@ -772,11 +757,7 @@ mkdirSync(outputDir, { recursive: true })
 const canonicalResume = {
   label: 'Canonical resume',
   outputBaseName: 'Ali_Bayramli_Resume',
-  title: baseProfile.title,
-  summary: baseProfile.resumeSummary ?? baseProfile.summary,
-  skillLines: defaultResumeSkillLines,
   projectTitles: projects.map(({ title }) => title),
-  experienceOverrides: {},
 }
 
 const variant = targetConfigPath

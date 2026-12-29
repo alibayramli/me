@@ -3,16 +3,10 @@ import { formatBlogDate } from '@/lib/blog-format'
 import { withBasePath } from '@/lib/portfolio-data'
 
 type BlogProps = {
-  posts: BlogPostSummary[]
+  post: BlogPostSummary
 }
 
-const Blog = ({ posts }: BlogProps) => {
-  const latestPost = posts[0]
-
-  if (!latestPost) {
-    return null
-  }
-
+const Blog = ({ post }: BlogProps) => {
   return (
     <section id="blog" className="portfolio-section">
       <div className="portfolio-section-heading">
@@ -28,23 +22,21 @@ const Blog = ({ posts }: BlogProps) => {
 
       <article className="portfolio-post">
         <div className="portfolio-meta">
-          <time dateTime={latestPost.publishDate}>
-            {formatBlogDate(new Date(latestPost.publishDate))}
-          </time>
-          <span>{latestPost.readingMinutes} min read</span>
+          <time dateTime={post.publishDate}>{formatBlogDate(new Date(post.publishDate))}</time>
+          <span>{post.readingMinutes} min read</span>
         </div>
         <div>
           <h3>
             <a
-              href={latestPost.url}
+              href={post.url}
               data-umami-event="article-open"
-              data-umami-event-article={latestPost.url}
+              data-umami-event-article={post.url}
               data-umami-event-placement="home-latest"
             >
-              {latestPost.title}
+              {post.title}
             </a>
           </h3>
-          <p>{latestPost.description}</p>
+          <p>{post.description}</p>
         </div>
       </article>
     </section>
